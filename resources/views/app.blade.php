@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>{{ config('app.name', 'PT Global Padjajaran Otomotif') }} - Dealer Resmi Sepeda Motor Multi-Brand</title>
+
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+        <style>
+            html, body {
+                background-color: #0B1120;
+                color: #F8FAFC;
+                font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+                overflow-x: hidden;
+            }
+        </style>
+
+        <link rel="icon" href="/favicon.ico" sizes="any">
+        <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+        @viteReactRefresh
+        @vite(['resources/css/app.css', 'resources/js/app.tsx', "resources/js/pages/{$page['component']}.tsx"])
+        <x-inertia::head>
+            <title>{{ config('app.name', 'PT Global Padjajaran Otomotif') }}</title>
+        </x-inertia::head>
+    </head>
+    <body class="bg-[#0B1120] text-slate-100 antialiased selection:bg-red-600 selection:text-white">
+        <x-inertia::app />
+    </body>
+</html>
