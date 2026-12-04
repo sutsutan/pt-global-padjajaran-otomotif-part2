@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Head } from '@inertiajs/react';
 import { NavTab, ShowroomNavbar } from '@/components/showroom/ShowroomNavbar';
-import { PersistentBackgroundSlider } from '@/components/showroom/PersistentBackgroundSlider';
 import { HomeSection } from '@/components/showroom/HomeSection';
 import { ProductSection } from '@/components/showroom/ProductSection';
 import { GallerySection } from '@/components/showroom/GallerySection';
@@ -12,20 +11,14 @@ import { CreditCalculatorModal } from '@/components/showroom/CreditCalculatorMod
 import { BrandName, Motorcycle } from '@/data/motorcycle-data';
 
 export default function Welcome() {
-    // SPA Active Tab State: Persistent across application
     const [activeTab, setActiveTab] = useState<NavTab>('HOME');
-    
-    // Product Section Brand Filter State passed when clicking from Home
     const [productBrandFilter, setProductBrandFilter] = useState<BrandName | 'ALL'>('ALL');
+    const [productCategoryFilter, setProductCategoryFilter] = useState<string>('ALL');
 
-    // Selected Motorcycle for Modal Detail Sheet
     const [selectedMotorcycle, setSelectedMotorcycle] = useState<Motorcycle | null>(null);
     const [isDetailModalOpen, setIsDetailModalOpen] = useState(false);
-
-    // Standalone Credit Calculator Modal
     const [isCreditCalcOpen, setIsCreditCalcOpen] = useState(false);
 
-    // URL Hash Synchronization for SPA History Support
     useEffect(() => {
         const handleHashChange = () => {
             const hash = window.location.hash.toLowerCase();
@@ -40,9 +33,7 @@ export default function Welcome() {
             }
         };
 
-        // Initialize from hash
         handleHashChange();
-
         window.addEventListener('hashchange', handleHashChange);
         return () => window.removeEventListener('hashchange', handleHashChange);
     }, []);
@@ -59,8 +50,9 @@ export default function Welcome() {
         window.scrollTo({ top: 0, behavior: 'smooth' });
     };
 
-    const handleNavigateToProduct = (brandFilter: BrandName | 'ALL' = 'ALL') => {
+    const handleNavigateToProduct = (brandFilter: BrandName | 'ALL' = 'ALL', categoryFilter: string = 'ALL') => {
         setProductBrandFilter(brandFilter);
+        setProductCategoryFilter(categoryFilter);
         setActiveTab('PRODUCT');
         window.history.pushState(null, '', '#product');
         window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -71,12 +63,8 @@ export default function Welcome() {
         setIsDetailModalOpen(true);
     };
 
-    const handleCloseDetailModal = () => {
-        setIsDetailModalOpen(false);
-    };
-
     return (
-        <div className="relative min-h-screen bg-[#0B1120] text-slate-100 font-sans selection:bg-red-600 selection:text-white">
+        <div className="min-h-screen bg-white text-[#0F172A] font-sans selection:bg-[#A31212] selection:text-white">
             <Head>
                 <title>PT Global Padjajaran Otomotif - Dealer Resmi Multi-Brand</title>
                 <meta
@@ -85,68 +73,42 @@ export default function Welcome() {
                 />
             </Head>
 
-            {/* =========================================================
-                PERSISTENT SLIDING BACKGROUND (GLOBAL & UNINTERRUPTED)
-                This component never unmounts, never re-renders, and 
-                continues smoothly across all tab switches!
-            ========================================================= */}
-            <PersistentBackgroundSlider />
-
-            {/* Fixed Minimalist Navbar */}
             <ShowroomNavbar
                 activeTab={activeTab}
                 onSelectTab={handleSelectTab}
                 onOpenCreditCalc={() => setIsCreditCalcOpen(true)}
             />
 
-            {/* =========================================================
-                DYNAMIC SPA CONTENT TABS
-                Transitions smoothly above the persistent background
-            ========================================================= */}
-            <main className="relative z-10 min-h-[calc(100vh-80px)] transition-opacity duration-300">
+            <main className="min-h-[calc(100vh-64px)] bg-white">
                 {activeTab === 'HOME' && (
-                    <div className="animate-in fade-in duration-300">
-                        <HomeSection
-                            onNavigateToProduct={handleNavigateToProduct}
-                            onSelectMotorcycle={handleOpenDetailModal}
-                            onOpenCreditCalc={() => setIsCreditCalcOpen(true)}
-                        />
-                    </div>
+                    <HomeSection
+                        onNavigateToProduct={handleNavigateToProduct}
+                        onSelectMotorcycle={handleOpenDetailModal}
+                        onOpenCreditCalc={() => setIsCreditCalcOpen(true)}
+                    />
                 )}
 
                 {activeTab === 'PRODUCT' && (
-                    <div className="animate-in fade-in duration-300">
-                        <ProductSection
-                            initialBrand={productBrandFilter}
-                            onSelectMotorcycle={handleOpenDetailModal}
-                        />
-                    </div>
+                    <ProductSection
+                        initialBrand={productBrandFilter}
+                        initialCategory={productCategoryFilter}
+                        onSelectMotorcycle={handleOpenDetailModal}
+                    />
                 )}
 
-                {activeTab === 'GALLERY' && (
-                    <div className="animate-in fade-in duration-300">
-                        <GallerySection />
-                    </div>
-                )}
+                {activeTab === 'GALLERY' && <GallerySection />}
 
-                {activeTab === 'ABOUT US' && (
-                    <div className="animate-in fade-in duration-300">
-                        <AboutSection />
-                    </div>
-                )}
+                {activeTab === 'ABOUT US' && <AboutSection />}
             </main>
 
-            {/* Industrial Editorial Footer */}
             <ShowroomFooter onSelectTab={handleSelectTab} />
 
-            {/* Motorcycle Detail Modal */}
             <MotorcycleDetailModal
                 motorcycle={selectedMotorcycle}
                 isOpen={isDetailModalOpen}
-                onClose={handleCloseDetailModal}
+                onClose={() => setIsDetailModalOpen(false)}
             />
 
-            {/* Standalone Credit Calculator Modal */}
             <CreditCalculatorModal
                 isOpen={isCreditCalcOpen}
                 onClose={() => setIsCreditCalcOpen(false)}

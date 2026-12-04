@@ -142,52 +142,25 @@
     }
 
     body {
-        @apply bg-[#0B1120] text-slate-100;
+        @apply bg-white text-[#0F172A];
     }
 }
 
-/* Custom Frosted Glass (Glassmorphism) Utility Classes */
-.frosted-glass {
-    background: rgba(15, 23, 42, 0.55);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
-}
-
-.frosted-glass-hover {
-    transition: all 0.2s ease-out;
-}
-
-.frosted-glass-hover:hover {
-    background: rgba(15, 23, 42, 0.72);
-    border-color: rgba(239, 68, 68, 0.5);
-    transform: translateY(-3px);
-    box-shadow: 0 12px 36px 0 rgba(0, 0, 0, 0.45);
-}
-
-.frosted-pill {
-    background: rgba(255, 255, 255, 0.08);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    border: 1px solid rgba(255, 255, 255, 0.15);
-}
-
-/* Custom sleek red & navy scrollbar */
+/* Custom sleek navy & red scrollbar */
 ::-webkit-scrollbar {
     width: 6px;
     height: 6px;
 }
 
 ::-webkit-scrollbar-track {
-    background: #0B1120;
+    background: #F1F5F9;
 }
 
 ::-webkit-scrollbar-thumb {
-    background: #334155;
+    background: #CBD5E1;
     border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-    background: #EF4444;
+    background: #A31212;
 }

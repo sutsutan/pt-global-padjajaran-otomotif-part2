@@ -4,40 +4,29 @@ import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
 export interface BackgroundSlide {
     id: number;
     title: string;
-    subtitle: string;
-    location: string;
     imageUrl: string;
 }
 
-// 4 High-Resolution Motorcycle & Showroom Visuals
 export const BACKGROUND_SLIDES: BackgroundSlide[] = [
     {
         id: 1,
-        title: 'Showroom Resmi Multi-Brand Indonesia',
-        subtitle: 'Koleksi Motor Konvensional & Listrik Terlengkap',
-        location: 'Area Showroom Utama • Lantai 1',
-        imageUrl: 'https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=2000&q=85',
+        title: 'Showroom Resmi Multi-Brand',
+        imageUrl: 'https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=1280&q=75',
     },
     {
         id: 2,
-        title: 'DNA Motorsport & Biker Culture',
-        subtitle: 'Performa Mesin Presisi & Pengalaman Berkendara Sejati',
-        location: 'Area Sport & Touring • Hall Otomotif',
-        imageUrl: 'https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?auto=format&fit=crop&w=2000&q=85',
+        title: 'Sport & Touring Collection',
+        imageUrl: 'https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?auto=format&fit=crop&w=1280&q=75',
     },
     {
         id: 3,
-        title: 'Solusi Mobilitas Listrik Cerdas',
-        subtitle: 'Hemat, Hening, Bebas Emisi & Bergaransi Baterai',
-        location: 'Stasiun Motor Listrik (EV) • Zona Hijau',
-        imageUrl: 'https://images.unsplash.com/photo-1609630875171-b1321377ee65?auto=format&fit=crop&w=2000&q=85',
+        title: 'Mobilitas Listrik Masa Depan',
+        imageUrl: 'https://images.unsplash.com/photo-1609630875171-b1321377ee65?auto=format&fit=crop&w=1280&q=75',
     },
     {
         id: 4,
-        title: 'Serah Terima Unit Cepat & Aman',
-        subtitle: 'Pengiriman Towing Tertutup Langsung ke Rumah',
-        location: 'Area Pengiriman VIP & Serah Terima Unit',
-        imageUrl: 'https://images.unsplash.com/photo-1558980664-769d59546b3d?auto=format&fit=crop&w=2000&q=85',
+        title: 'Pengiriman Unit Aman & Resmi',
+        imageUrl: 'https://images.unsplash.com/photo-1558980664-769d59546b3d?auto=format&fit=crop&w=1280&q=75',
     },
 ];
 
@@ -63,92 +52,62 @@ export const PersistentBackgroundSlider: React.FC = () => {
         setCurrentSlide((prev) => (prev + 1) % BACKGROUND_SLIDES.length);
     };
 
+    const activeSlide = BACKGROUND_SLIDES[currentSlide];
+
     return (
         <>
-            {/* ── Fixed Background: Slides + Overlay ── */}
-            <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden select-none">
-                {/* Background Image Slides with Smooth Lightweight Crossfade */}
-                {BACKGROUND_SLIDES.map((slide, index) => {
-                    const isActive = index === currentSlide;
-                    return (
-                        <div
-                            key={slide.id}
-                            className={`absolute inset-0 transition-opacity duration-700 ease-out ${
-                                isActive ? 'opacity-100' : 'opacity-0'
-                            }`}
-                        >
-                            <div
-                                className="h-full w-full bg-cover bg-center"
-                                style={{
-                                    backgroundImage: `url('${slide.imageUrl}')`,
-                                }}
-                            />
-                        </div>
-                    );
-                })}
-
-                {/* Dark Transparent Overlay in Navy */}
-                <div className="absolute inset-0 bg-linear-to-b from-[#0F172A]/55 via-[#0F172A]/45 to-[#0F172A]/65" />
+            {/* Fixed Background Layer — single active image + crisp Navy overlay */}
+            <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden select-none bg-[#0B1120]">
+                <img
+                    key={activeSlide.id}
+                    src={activeSlide.imageUrl}
+                    alt={activeSlide.title}
+                    decoding="async"
+                    className="h-full w-full object-cover object-center opacity-50 transition-opacity duration-500"
+                />
+                <div className="absolute inset-0 bg-gradient-to-b from-[#0B1120]/70 via-[#0B1120]/60 to-[#0B1120]/85" />
             </div>
 
-            {/* ── HUD Pill: separate fixed layer, always on top (z-50) ── */}
-            <div className="fixed bottom-5 left-6 z-50 hidden lg:flex items-center gap-3.5 rounded-full border border-white/20 bg-slate-900/70 px-4 py-2 text-white shadow-xl backdrop-blur-md select-none">
-                <div className="flex items-center gap-1.5 font-sans text-xs font-bold text-red-400">
-                    <span>0{currentSlide + 1}</span>
-                    <span className="text-white/40 font-normal">/</span>
-                    <span className="text-white/70 font-semibold">0{BACKGROUND_SLIDES.length}</span>
-                </div>
+            {/* Minimal Floating Slide Controls (Frosted Glass Pill) */}
+            <div className="fixed bottom-4 left-4 z-40 hidden lg:flex items-center gap-3 rounded-full border border-white/15 bg-[#0F172A]/70 backdrop-blur-md px-3.5 py-1.5 text-white select-none">
+                <span className="text-xs font-bold tabular-nums text-red-400">
+                    0{currentSlide + 1}
+                    <span className="text-white/40 font-normal"> / 0{BACKGROUND_SLIDES.length}</span>
+                </span>
 
-                <div className="h-3 w-px bg-white/20" />
-
-                <div className="flex flex-col">
-                    <span className="text-xs font-bold text-white leading-tight">
-                        {BACKGROUND_SLIDES[currentSlide].title}
-                    </span>
-                    <span className="text-[10px] text-slate-300">
-                        {BACKGROUND_SLIDES[currentSlide].location}
-                    </span>
-                </div>
-
-                <div className="h-3 w-px bg-white/20" />
-
-                {/* Dots indicator */}
-                <div className="flex items-center gap-1.5">
-                    {BACKGROUND_SLIDES.map((_, idx) => (
+                <div className="flex items-center gap-1">
+                    {BACKGROUND_SLIDES.map((slide, idx) => (
                         <button
-                            key={idx}
+                            key={slide.id}
                             onClick={() => setCurrentSlide(idx)}
-                            aria-label={`Lihat slide ${idx + 1}`}
-                            className={`h-1.5 rounded-full transition-all duration-200 ${
+                            aria-label={`Slide ${idx + 1}`}
+                            className={`h-1.5 rounded-full transition-all duration-150 ${
                                 idx === currentSlide
-                                    ? 'w-5 bg-red-500 shadow-sm shadow-red-500/50'
-                                    : 'w-1.5 bg-white/30 hover:bg-white/60'
+                                    ? 'w-4 bg-red-500'
+                                    : 'w-1.5 bg-white/25 hover:bg-white/50'
                             }`}
                         />
                     ))}
                 </div>
 
-                <div className="h-3 w-px bg-white/20" />
-
-                {/* Prev / Play-Pause / Next */}
-                <div className="flex items-center gap-1 text-slate-300">
+                <div className="flex items-center gap-0.5 text-slate-300 border-l border-white/10 pl-2">
                     <button
                         onClick={handlePrev}
-                        className="rounded-full p-1 hover:bg-white/10 hover:text-white transition-colors"
+                        className="rounded-full p-1 hover:bg-white/10 hover:text-white"
                         title="Sebelumnya"
                     >
                         <ChevronLeft className="h-3.5 w-3.5" />
                     </button>
                     <button
                         onClick={() => setIsPlaying(!isPlaying)}
-                        className="rounded-full p-1 hover:bg-white/10 hover:text-white transition-colors"
+                        className="rounded-full p-1 hover:bg-white/10 hover:text-white"
                         title={isPlaying ? 'Jeda' : 'Putar'}
                     >
                         {isPlaying ? <Pause className="h-3 w-3" /> : <Play className="h-3 w-3" />}
                     </button>
                     <button
                         onClick={handleNext}
-                        className="rounded-full p-1 hover:bg-white/10 hover:text-white transition-colors"
+                        className="rounded-full p-1 hover:bg-white/10 hover:text-white"
                         title="Berikutnya"
                     >
                         <ChevronRight className="h-3.5 w-3.5" />

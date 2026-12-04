@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Menu, X, Phone, Calculator, ChevronRight } from 'lucide-react';
+import { Menu, X, Phone, Calculator, Shield } from 'lucide-react';
 
 export type NavTab = 'HOME' | 'PRODUCT' | 'GALLERY' | 'ABOUT US';
 
@@ -15,8 +15,6 @@ export const ShowroomNavbar: React.FC<ShowroomNavbarProps> = ({
     onOpenCreditCalc,
 }) => {
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-
-    // Exact 4 navigation items: HOME, PRODUCT, GALLERY, ABOUT US
     const navItems: NavTab[] = ['HOME', 'PRODUCT', 'GALLERY', 'ABOUT US'];
 
     const handleTabClick = (tab: NavTab) => {
@@ -26,72 +24,56 @@ export const ShowroomNavbar: React.FC<ShowroomNavbarProps> = ({
     };
 
     return (
-        <header className="sticky top-0 z-50 w-full border-b border-white/10 bg-slate-900/40 backdrop-blur-md shadow-lg transition-all duration-200">
-            <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-                
-                {/* Left: Professional Dealer Logo */}
-                <div 
+        <header className="sticky top-0 z-50 w-full bg-[#A31212]/95 backdrop-blur-md text-white shadow-sm">
+            <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+                {/* Left: Clean Emblem & Dealer Name */}
+                <button
                     onClick={() => handleTabClick('HOME')}
-                    className="flex cursor-pointer items-center gap-3 select-none group"
+                    className="flex items-center gap-2.5 text-left"
                 >
-                    {/* Frosted Glass Emblem with Red Accent */}
-                    <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-white/10 border border-white/20 text-white shadow-md backdrop-blur-md transition-transform duration-200 group-hover:scale-105 group-hover:border-red-500/50">
-                        <span className="font-heading text-sm font-extrabold tracking-tight">
-                            <span className="text-white">G</span>
-                            <span className="text-red-500">P</span>
-                            <span className="text-slate-300">O</span>
+                    <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/30 bg-white/10">
+                        <Shield className="h-4 w-4 text-white" />
+                    </span>
+                    <div className="leading-tight">
+                        <span className="block font-heading text-sm sm:text-base font-bold text-white">
+                            Global Padjajaran Otomotif
+                        </span>
+                        <span className="hidden sm:block text-[11px] text-white/80">
+                            Dealer Resmi Multi-Brand
                         </span>
                     </div>
+                </button>
 
-                    <div className="flex flex-col">
-                        <div className="flex items-center gap-2">
-                            <span className="font-heading text-lg font-extrabold tracking-tight text-white group-hover:text-red-400 transition-colors">
-                                Global Padjajaran Otomotif
-                            </span>
-                            <span className="rounded-full bg-red-500/20 px-2 py-0.5 text-[10px] font-bold text-red-400 border border-red-500/30 hidden sm:inline-block">
-                                RESMI
-                            </span>
-                        </div>
-                        <span className="text-xs font-semibold text-slate-300">
-                            Dealer Resmi 8 Brand Sepeda Motor
-                        </span>
-                    </div>
-                </div>
-
-                {/* Center / Right: Exactly 4 Clean Navigation Items */}
-                <nav className="hidden md:flex items-center space-x-1 lg:space-x-2">
+                {/* Center: Exact 4 Navigation Items */}
+                <nav className="hidden md:flex items-center gap-6">
                     {navItems.map((item) => {
                         const isActive = activeTab === item;
                         return (
                             <button
                                 key={item}
                                 onClick={() => handleTabClick(item)}
-                                className={`relative px-4 py-2 font-heading text-sm font-bold tracking-wide transition-all duration-200 rounded-lg ${
-                                    isActive
-                                        ? 'text-red-400 bg-white/10 border border-white/15 shadow-sm'
-                                        : 'text-slate-200 hover:text-white hover:bg-white/5'
+                                className={`relative py-2 text-sm font-medium transition-colors ${
+                                    isActive ? 'text-white font-bold' : 'text-white/85 hover:text-white'
                                 }`}
                             >
-                                <span>{item}</span>
-                                
-                                {/* Bottom active indicator line in Racing Red (#EF4444) */}
+                                {item}
                                 {isActive && (
-                                    <span className="absolute bottom-0 left-3 right-3 h-[2.5px] bg-[#EF4444] rounded-full shadow-[0_0_8px_rgba(239,68,68,0.6)]" />
+                                    <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-white rounded-full" />
                                 )}
                             </button>
                         );
                     })}
                 </nav>
 
-                {/* Right Action: Credit Simulation (Frosted Glass) & WhatsApp Sales (Red) */}
-                <div className="hidden lg:flex items-center gap-3">
+                {/* Right: Clean Outlined Utility Buttons */}
+                <div className="hidden md:flex items-center gap-2">
                     {onOpenCreditCalc && (
                         <button
                             onClick={onOpenCreditCalc}
-                            className="flex items-center gap-2 rounded-xl border border-white/20 bg-white/10 px-3.5 py-2 text-xs font-bold text-white transition-all hover:bg-white/20 hover:border-white/30 backdrop-blur-md shadow-xs"
+                            className="flex items-center gap-1.5 rounded border border-white/35 bg-white/10 px-3 py-1.5 text-xs font-medium text-white hover:bg-white/20 transition-colors"
                         >
-                            <Calculator className="h-4 w-4 text-red-400" />
-                            <span>Simulasi Cicilan</span>
+                            <Calculator className="h-3.5 w-3.5" />
+                            <span>Simulasi Kredit</span>
                         </button>
                     )}
 
@@ -99,75 +81,65 @@ export const ShowroomNavbar: React.FC<ShowroomNavbarProps> = ({
                         href="https://wa.me/6281234567890?text=Halo%20Global%20Padjajaran%20Otomotif,%20saya%20ingin%20konsultasi%20pembelian%20unit%20motor"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex items-center gap-2 rounded-xl bg-red-600 px-4 py-2 text-xs font-bold text-white shadow-md shadow-red-600/30 transition-all hover:bg-red-700 active:scale-95 border border-red-500/50"
+                        className="flex items-center gap-1.5 rounded border border-white/35 bg-white/10 px-3 py-1.5 text-xs font-medium text-white hover:bg-white/20 transition-colors"
                     >
-                        <Phone className="h-4 w-4" />
+                        <Phone className="h-3.5 w-3.5" />
                         <span>Hubungi Sales</span>
                     </a>
                 </div>
 
-                {/* Mobile Hamburger Toggle */}
-                <div className="flex md:hidden items-center gap-2">
-                    <button
-                        onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                        className="rounded-lg border border-white/20 bg-white/10 p-2 text-slate-200 hover:text-white focus:outline-none"
-                        aria-label="Toggle menu"
-                    >
-                        {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-                    </button>
-                </div>
+                {/* Mobile Hamburger */}
+                <button
+                    onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                    className="rounded border border-white/30 p-2 text-white md:hidden"
+                    aria-label="Toggle menu"
+                >
+                    {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+                </button>
             </div>
 
-            {/* Mobile Navigation Drawer (Frosted Glass) */}
+            {/* Mobile Drawer */}
             {mobileMenuOpen && (
-                <div className="border-b border-white/15 bg-slate-900/90 backdrop-blur-xl px-4 pt-3 pb-6 shadow-2xl md:hidden">
-                    <div className="flex flex-col space-y-2">
-                        {navItems.map((item) => {
-                            const isActive = activeTab === item;
-                            return (
-                                <button
-                                    key={item}
-                                    onClick={() => handleTabClick(item)}
-                                    className={`flex items-center justify-between rounded-xl px-4 py-3 text-left font-heading text-sm font-bold transition-colors ${
-                                        isActive
-                                            ? 'border-l-4 border-red-500 bg-white/10 text-red-400'
-                                            : 'text-slate-200 hover:bg-white/5 hover:text-white'
-                                    }`}
-                                >
-                                    <span>{item}</span>
-                                    {isActive ? (
-                                        <span className="text-xs font-bold text-red-400">Aktif</span>
-                                    ) : (
-                                        <ChevronRight className="h-4 w-4 text-slate-400" />
-                                    )}
-                                </button>
-                            );
-                        })}
-
-                        <div className="pt-3 border-t border-white/10 flex flex-col gap-2">
-                            {onOpenCreditCalc && (
-                                <button
-                                    onClick={() => {
-                                        setMobileMenuOpen(false);
-                                        onOpenCreditCalc();
-                                    }}
-                                    className="flex w-full items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/10 py-2.5 text-xs font-bold text-white"
-                                >
-                                    <Calculator className="h-4 w-4 text-red-400" />
-                                    <span>Simulasi Cicilan Kredit</span>
-                                </button>
-                            )}
-
-                            <a
-                                href="https://wa.me/6281234567890?text=Halo%20Global%20Padjajaran%20Otomotif,%20saya%20ingin%20konsultasi%20pembelian%20unit%20motor"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="flex w-full items-center justify-center gap-2 rounded-xl bg-red-600 py-2.5 text-xs font-bold text-white shadow-md shadow-red-600/30"
+                <div className="border-t border-white/15 bg-[#8E0E0E] px-4 py-4 md:hidden space-y-2">
+                    {navItems.map((item) => {
+                        const isActive = activeTab === item;
+                        return (
+                            <button
+                                key={item}
+                                onClick={() => handleTabClick(item)}
+                                className={`block w-full rounded px-3 py-2 text-left text-sm font-medium ${
+                                    isActive
+                                        ? 'bg-white/15 text-white font-bold'
+                                        : 'text-white/85 hover:bg-white/10 hover:text-white'
+                                }`}
                             >
-                                <Phone className="h-4 w-4" />
-                                <span>Hubungi Sales via WhatsApp</span>
-                            </a>
-                        </div>
+                                {item}
+                            </button>
+                        );
+                    })}
+
+                    <div className="pt-2 border-t border-white/15 flex flex-col gap-2">
+                        {onOpenCreditCalc && (
+                            <button
+                                onClick={() => {
+                                    setMobileMenuOpen(false);
+                                    onOpenCreditCalc();
+                                }}
+                                className="flex w-full items-center justify-center gap-2 rounded border border-white/30 py-2 text-xs font-semibold text-white"
+                            >
+                                <Calculator className="h-4 w-4" />
+                                <span>Simulasi Kredit</span>
+                            </button>
+                        )}
+                        <a
+                            href="https://wa.me/6281234567890?text=Halo%20Global%20Padjajaran%20Otomotif,%20saya%20ingin%20konsultasi%20pembelian%20unit%20motor"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="flex w-full items-center justify-center gap-2 rounded bg-white py-2 text-xs font-bold text-[#A31212]"
+                        >
+                            <Phone className="h-4 w-4" />
+                            <span>Hubungi Sales</span>
+                        </a>
                     </div>
                 </div>
             )}
