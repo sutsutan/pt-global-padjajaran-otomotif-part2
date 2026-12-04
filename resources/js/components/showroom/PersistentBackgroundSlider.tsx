@@ -88,7 +88,7 @@ export const PersistentBackgroundSlider: React.FC = () => {
                 })}
 
                 {/* Dark Transparent Overlay in Navy */}
-                <div className="absolute inset-0 bg-gradient-to-b from-[#0F172A]/55 via-[#0F172A]/45 to-[#0F172A]/65" />
+                <div className="absolute inset-0 bg-linear-to-b from-[#0F172A]/55 via-[#0F172A]/45 to-[#0F172A]/65" />
             </div>
 
             {/* ── HUD Pill: separate fixed layer, always on top (z-50) ── */}
