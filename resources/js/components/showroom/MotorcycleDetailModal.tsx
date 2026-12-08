@@ -1,6 +1,7 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { Motorcycle } from '@/data/motorcycle-data';
 import { MotorcyclePlaceholder } from './MotorcyclePlaceholder';
+import { getWhatsAppUrl } from '@/config/contact';
 import { X, ArrowRight, MessageCircle } from 'lucide-react';
 
 interface MotorcycleDetailModalProps {
@@ -14,26 +15,10 @@ export const MotorcycleDetailModal: React.FC<MotorcycleDetailModalProps> = ({
     isOpen,
     onClose,
 }) => {
-    const [dpPercent, setDpPercent] = useState<number>(20);
-    const [tenorMonths, setTenorMonths] = useState<number>(36);
-
     if (!isOpen || !motorcycle) return null;
 
-    const price = motorcycle.price;
-    const dpAmount = Math.round((price * dpPercent) / 100);
-    const loanPrincipal = price - dpAmount;
-    const interestTotal = loanPrincipal * 0.08 * (tenorMonths / 12);
-    const monthlyInstallment = Math.round((loanPrincipal + interestTotal) / tenorMonths);
-
-    const formatCurrency = (amount: number) =>
-        new Intl.NumberFormat('id-ID', {
-            style: 'currency',
-            currency: 'IDR',
-            maximumFractionDigits: 0,
-        }).format(amount);
-
-    const waMessage = encodeURIComponent(
-        `Halo Global Padjajaran Otomotif, saya tertarik ingin mengetahui informasi ketersediaan unit ${motorcycle.brand} ${motorcycle.name} (${motorcycle.formattedPrice}). Mohon bantu info proses pembeliannya.`
+    const waUrl = getWhatsAppUrl(
+        `Halo Global Padjajaran Otomotif, saya tertarik ingin mengetahui informasi ketersediaan unit ${motorcycle.brand} ${motorcycle.name}. Mohon bantu info proses pembeliannya.`
     );
 
     const specs = [
@@ -78,10 +63,6 @@ export const MotorcycleDetailModal: React.FC<MotorcycleDetailModalProps> = ({
                             <h2 className="font-heading text-2xl font-extrabold text-[#0F172A]">
                                 {motorcycle.name}
                             </h2>
-                            <p className="mt-1 font-heading text-xl font-extrabold text-[#A31212]">
-                                {motorcycle.formattedPrice}{' '}
-                                <span className="text-xs font-normal text-slate-500">(OTR)</span>
-                            </p>
                             <p className="mt-3 text-xs sm:text-sm leading-relaxed text-slate-600">
                                 {motorcycle.description}
                             </p>
@@ -118,67 +99,7 @@ export const MotorcycleDetailModal: React.FC<MotorcycleDetailModalProps> = ({
                         ))}
                     </div>
 
-                    <div className="rounded border border-slate-200 bg-slate-50 p-5">
-                        <h3 className="font-heading text-sm font-bold text-[#0F172A] mb-4">
-                            Simulasi Cicilan Kredit
-                        </h3>
-
-                        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 items-end">
-                            <div>
-                                <label className="block text-xs text-slate-600 mb-2">
-                                    DP: {dpPercent}% ({formatCurrency(dpAmount)})
-                                </label>
-                                <div className="grid grid-cols-3 gap-2">
-                                    {[10, 20, 30].map((dp) => (
-                                        <button
-                                            key={dp}
-                                            onClick={() => setDpPercent(dp)}
-                                            className={`rounded border py-1.5 text-xs font-bold ${
-                                                dpPercent === dp
-                                                    ? 'border-[#A31212] bg-[#A31212] text-white'
-                                                    : 'border-slate-300 bg-white text-[#0F172A] hover:border-slate-400'
-                                            }`}
-                                        >
-                                            {dp}%
-                                        </button>
-                                    ))}
-                                </div>
-                            </div>
-
-                            <div>
-                                <label className="block text-xs text-slate-600 mb-2">
-                                    Tenor: {tenorMonths} Bulan
-                                </label>
-                                <div className="grid grid-cols-3 gap-2">
-                                    {[12, 24, 36].map((tenor) => (
-                                        <button
-                                            key={tenor}
-                                            onClick={() => setTenorMonths(tenor)}
-                                            className={`rounded border py-1.5 text-xs font-bold ${
-                                                tenorMonths === tenor
-                                                    ? 'border-[#A31212] bg-[#A31212] text-white'
-                                                    : 'border-slate-300 bg-white text-[#0F172A] hover:border-slate-400'
-                                            }`}
-                                        >
-                                            {tenor} Bln
-                                        </button>
-                                    ))}
-                                </div>
-                            </div>
-
-                            <div className="rounded border border-slate-200 bg-white p-3">
-                                <span className="block text-[11px] text-slate-500">
-                                    Estimasi Cicilan
-                                </span>
-                                <span className="font-heading text-lg font-extrabold text-[#A31212]">
-                                    {formatCurrency(monthlyInstallment)}
-                                    <span className="text-xs font-normal text-slate-500"> / bln</span>
-                                </span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div className="flex flex-col sm:flex-row items-center justify-end gap-3">
+                    <div className="flex flex-col sm:flex-row items-center justify-end gap-3 pt-2 border-t border-slate-100">
                         <button
                             onClick={onClose}
                             className="w-full sm:w-auto rounded border border-slate-300 px-5 py-2.5 text-xs font-bold text-[#0F172A] hover:bg-slate-50"
@@ -187,7 +108,7 @@ export const MotorcycleDetailModal: React.FC<MotorcycleDetailModalProps> = ({
                         </button>
 
                         <a
-                            href={`https://wa.me/6281234567890?text=${waMessage}`}
+                            href={waUrl}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded bg-[#A31212] px-5 py-2.5 text-xs font-bold text-white hover:bg-[#850E0E]"

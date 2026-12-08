@@ -5,9 +5,10 @@ import { ArrowUp, Phone, Mail, MapPin } from 'lucide-react';
 
 interface ShowroomFooterProps {
     onSelectTab: (tab: NavTab) => void;
+    onNavigateToFaq: () => void;
 }
 
-export const ShowroomFooter: React.FC<ShowroomFooterProps> = ({ onSelectTab }) => {
+export const ShowroomFooter: React.FC<ShowroomFooterProps> = ({ onSelectTab, onNavigateToFaq }) => {
     const scrollToTop = () => {
         window.scrollTo({ top: 0, behavior: 'smooth' });
     };
@@ -27,7 +28,7 @@ export const ShowroomFooter: React.FC<ShowroomFooterProps> = ({ onSelectTab }) =
                         </div>
 
                         <p className="text-xs text-slate-400 leading-relaxed max-w-sm">
-                            Showroom & Dealer Resmi 8 Brand Sepeda Motor Konvensional dan Listrik di Indonesia.
+                            Showroom & Exportir Resmi 8 Brand Sepeda Motor Konvensional dan Listrik di Indonesia.
                         </p>
                     </div>
 
@@ -49,6 +50,14 @@ export const ShowroomFooter: React.FC<ShowroomFooterProps> = ({ onSelectTab }) =
                                     </button>
                                 </li>
                             ))}
+                            <li>
+                                <button
+                                    onClick={onNavigateToFaq}
+                                    className="hover:text-white transition-colors"
+                                >
+                                    FAQ
+                                </button>
+                            </li>
                         </ul>
                     </div>
 

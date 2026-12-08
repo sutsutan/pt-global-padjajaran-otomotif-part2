@@ -17,7 +17,7 @@ export const ProductSection: React.FC<ProductSectionProps> = ({
     const [selectedBrand, setSelectedBrand] = useState<BrandName | 'ALL'>(initialBrand);
     const [selectedCategory, setSelectedCategory] = useState<string>(initialCategory);
     const [searchQuery, setSearchQuery] = useState<string>('');
-    const [sortBy, setSortBy] = useState<'default' | 'price-asc' | 'price-desc' | 'name'>('default');
+    const [sortBy, setSortBy] = useState<'default' | 'name'>('default');
 
     useEffect(() => {
         setSelectedBrand(initialBrand);
@@ -70,11 +70,7 @@ export const ProductSection: React.FC<ProductSectionProps> = ({
             );
         }
 
-        if (sortBy === 'price-asc') {
-            result.sort((a, b) => a.price - b.price);
-        } else if (sortBy === 'price-desc') {
-            result.sort((a, b) => b.price - a.price);
-        } else if (sortBy === 'name') {
+        if (sortBy === 'name') {
             result.sort((a, b) => a.name.localeCompare(b.name));
         }
 
@@ -121,12 +117,10 @@ export const ProductSection: React.FC<ProductSectionProps> = ({
                     <div className="flex items-center gap-2">
                         <select
                             value={sortBy}
-                            onChange={(e) => setSortBy(e.target.value as 'default' | 'price-asc' | 'price-desc' | 'name')}
+                            onChange={(e) => setSortBy(e.target.value as 'default' | 'name')}
                             className="rounded border border-slate-300 bg-white px-3.5 py-2.5 text-xs font-semibold text-[#0F172A] focus:border-[#A31212] focus:outline-none"
                         >
                             <option value="default">Urutan Standar</option>
-                            <option value="price-asc">Harga: Terendah</option>
-                            <option value="price-desc">Harga: Tertinggi</option>
                             <option value="name">Nama: A-Z</option>
                         </select>
 

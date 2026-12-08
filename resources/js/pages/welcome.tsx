@@ -7,7 +7,6 @@ import { GallerySection } from '@/components/showroom/GallerySection';
 import { AboutSection } from '@/components/showroom/AboutSection';
 import { ShowroomFooter } from '@/components/showroom/ShowroomFooter';
 import { MotorcycleDetailModal } from '@/components/showroom/MotorcycleDetailModal';
-import { CreditCalculatorModal } from '@/components/showroom/CreditCalculatorModal';
 import { BrandName, Motorcycle } from '@/data/motorcycle-data';
 
 export default function Welcome() {
@@ -17,7 +16,6 @@ export default function Welcome() {
 
     const [selectedMotorcycle, setSelectedMotorcycle] = useState<Motorcycle | null>(null);
     const [isDetailModalOpen, setIsDetailModalOpen] = useState(false);
-    const [isCreditCalcOpen, setIsCreditCalcOpen] = useState(false);
 
     useEffect(() => {
         const handleHashChange = () => {
@@ -58,6 +56,19 @@ export default function Welcome() {
         window.scrollTo({ top: 0, behavior: 'smooth' });
     };
 
+    const handleNavigateToFaq = () => {
+        if (activeTab !== 'HOME') {
+            setActiveTab('HOME');
+            window.history.pushState(null, '', '#faq');
+            setTimeout(() => {
+                document.getElementById('faq-section')?.scrollIntoView({ behavior: 'smooth' });
+            }, 80);
+        } else {
+            window.history.pushState(null, '', '#faq');
+            document.getElementById('faq-section')?.scrollIntoView({ behavior: 'smooth' });
+        }
+    };
+
     const handleOpenDetailModal = (motor: Motorcycle) => {
         setSelectedMotorcycle(motor);
         setIsDetailModalOpen(true);
@@ -66,17 +77,17 @@ export default function Welcome() {
     return (
         <div className="min-h-screen bg-white text-[#0F172A] font-sans selection:bg-[#A31212] selection:text-white">
             <Head>
-                <title>PT Global Padjajaran Otomotif - Dealer Resmi Multi-Brand</title>
+                <title>PT Global Padjajaran Otomotif - Exportir Resmi Multi-Brand</title>
                 <meta
                     name="description"
-                    content="Dealer resmi 8 brand sepeda motor konvensional dan listrik di Indonesia: Yamaha, Suzuki, Honda, Kawasaki, WMoto, SM Sport, Yadea, dan HTM."
+                    content="Exportir resmi 8 brand sepeda motor konvensional dan listrik di Indonesia: Yamaha, Suzuki, Honda, Kawasaki, WMoto, SM Sport, Yadea, dan HTM."
                 />
             </Head>
 
             <ShowroomNavbar
                 activeTab={activeTab}
                 onSelectTab={handleSelectTab}
-                onOpenCreditCalc={() => setIsCreditCalcOpen(true)}
+                onNavigateToFaq={handleNavigateToFaq}
             />
 
             <main className="min-h-[calc(100vh-64px)] bg-white">
@@ -84,7 +95,6 @@ export default function Welcome() {
                     <HomeSection
                         onNavigateToProduct={handleNavigateToProduct}
                         onSelectMotorcycle={handleOpenDetailModal}
-                        onOpenCreditCalc={() => setIsCreditCalcOpen(true)}
                     />
                 )}
 
@@ -101,17 +111,15 @@ export default function Welcome() {
                 {activeTab === 'ABOUT US' && <AboutSection />}
             </main>
 
-            <ShowroomFooter onSelectTab={handleSelectTab} />
+            <ShowroomFooter
+                onSelectTab={handleSelectTab}
+                onNavigateToFaq={handleNavigateToFaq}
+            />
 
             <MotorcycleDetailModal
                 motorcycle={selectedMotorcycle}
                 isOpen={isDetailModalOpen}
                 onClose={() => setIsDetailModalOpen(false)}
-            />
-
-            <CreditCalculatorModal
-                isOpen={isCreditCalcOpen}
-                onClose={() => setIsCreditCalcOpen(false)}
             />
         </div>
     );

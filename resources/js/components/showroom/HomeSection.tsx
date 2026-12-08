@@ -2,21 +2,26 @@ import React, { useState, useEffect } from 'react';
 import { BrandName, BRANDS, MOTORCYCLES, Motorcycle } from '@/data/motorcycle-data';
 import { BACKGROUND_SLIDES } from './PersistentBackgroundSlider';
 import { MotorcycleCard } from './MotorcycleCard';
-import { ArrowRight, ShieldCheck, CreditCard, Wrench, Award } from 'lucide-react';
+import { getWhatsAppUrl, WHATSAPP_DEFAULT_MESSAGE } from '@/config/contact';
+import { ArrowRight, ShieldCheck, CreditCard, Award, Plus, Minus } from 'lucide-react';
 
 interface HomeSectionProps {
     onNavigateToProduct: (brandFilter?: BrandName | 'ALL', categoryFilter?: string) => void;
     onSelectMotorcycle: (motor: Motorcycle) => void;
-    onOpenCreditCalc?: () => void;
 }
+
+const WhatsAppIcon: React.FC<{ className?: string }> = ({ className = 'h-4 w-4' }) => (
+    <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
+        <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.172.109-1.891-.125-.438-.141-1-.328-1.719-.641-3.031-1.313-5-4.375-5.156-4.578-.156-.203-1.234-1.641-1.234-3.125s.781-2.219 1.063-2.516c.281-.297.609-.375.813-.375h.594c.188 0 .438-.078.688.516.25.609.859 2.094.938 2.25.078.156.125.344.031.547-.094.203-.141.328-.297.5-.156.172-.313.391-.453.516-.156.141-.313.297-.141.594.172.297.766 1.266 1.641 2.047 1.125 1 2.078 1.313 2.375 1.453.297.141.469.125.641-.078.172-.203.734-.859.938-1.156.203-.297.391-.25.656-.156.266.094 1.703.813 2 .953.297.141.484.219.563.344.078.125.078.734-.172 1.438z" />
+    </svg>
+);
 
 export const HomeSection: React.FC<HomeSectionProps> = ({
     onNavigateToProduct,
     onSelectMotorcycle,
-    onOpenCreditCalc,
 }) => {
-    const [selectedBrand, setSelectedBrand] = useState<BrandName | 'ALL'>('ALL');
     const [heroSlide, setHeroSlide] = useState(0);
+    const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
 
     useEffect(() => {
         const timer = setInterval(() => {
@@ -25,51 +30,69 @@ export const HomeSection: React.FC<HomeSectionProps> = ({
         return () => clearInterval(timer);
     }, []);
 
-    const brandFilterList: (BrandName | 'ALL')[] = [
-        'ALL',
-        'Yamaha',
-        'Suzuki',
-        'Honda',
-        'Kawasaki',
-        'WMoto',
-        'SM Sport',
-        'Yadea',
-        'HTM',
+    // Exactly 4 featured motorcycles in 1 row (NMAX Turbo, XSR 155, V-Strom 250SX, CBR250RR SP)
+    const featuredUnits = MOTORCYCLES.filter((m) => m.featured).slice(0, 4);
+
+    const whyChooseUsItems = [
+        {
+            title: 'Pilihan Multi-Brand Lengkap',
+            desc: 'Tersedia 8 brand otomotif ternama dunia dalam satu atap showroom, mulai dari motor matic harian, sport performa tinggi, cruiser klasik, hingga motor listrik ramah lingkungan.',
+            highlight: '8 Brand Resmi Global',
+            photoLabel: '[Foto Showroom]',
+        },
+        {
+            title: 'Unit Resmi & Bergaransi',
+            desc: 'Seluruh sepeda motor yang kami pasarkan adalah unit baru resmi pabrikan dengan pemeriksaan kualitas 45 titik dan jaminan keaslian dokumen kendaraan.',
+            highlight: 'STNK & BPKB Terjamin Asli',
+            photoLabel: '[Foto Showroom]',
+        },
+        {
+            title: 'Kredit & Tunai Fleksibel',
+            desc: 'Proses pengajuan pembelian tunai maupun pembiayaan kredit dirancang cepat, mudah, dan transparan melalui mitra perbankan serta leasing terpercaya.',
+            highlight: 'Rekanan Leasing Resmi OJK',
+            photoLabel: '[Foto Showroom]',
+        },
+        {
+            title: 'Servis & Suku Cadang',
+            desc: 'Dukungan penuh bengkel resmi multi-brand dilengkapi peralatan diagnostik modern dan ketersediaan suku cadang asli demi ketenangan berkendara jangka panjang.',
+            highlight: 'Mekanik Bersertifikat',
+            photoLabel: '[Foto Showroom]',
+        },
     ];
 
-    const filteredMiniUnits = MOTORCYCLES.filter((m) => {
-        if (selectedBrand === 'ALL') return m.featured;
-        return m.brand === selectedBrand;
-    }).slice(0, 8);
-
-    const advantages = [
+    const faqItems = [
         {
-            icon: Award,
-            title: 'Pilihan Multi-Brand Lengkap',
-            desc: '8 brand ternama dalam satu showroom, dari motor sport hingga motor listrik.',
-            highlight: '8 Brand Resmi Global',
+            question: 'Apakah semua motor bergaransi resmi?',
+            answer: 'Ya, seluruh unit yang tersedia di Global Padjajaran Otomotif merupakan unit resmi dari masing-masing pabrikan dan dilindungi garansi resmi mesin, rangka, maupun baterai untuk kendaraan listrik.',
         },
         {
-            icon: ShieldCheck,
-            title: 'Unit Resmi & Bergaransi',
-            desc: 'Dokumen lengkap dan jaminan garansi resmi pabrikan terjamin keasliannya.',
-            highlight: 'STNK & BPKB Terjamin Asli',
+            question: 'Brand apa saja yang tersedia di showroom?',
+            answer: 'Kami menyediakan 8 brand resmi terkemuka: Yamaha, Suzuki, Honda, Kawasaki, WMoto, SM Sport, Yadea, dan HTM yang mencakup lini konvensional maupun listrik (EV).',
         },
         {
-            icon: CreditCard,
-            title: 'Kredit & Tunai Fleksibel',
-            desc: 'Proses cepat, DP ringan, dan cicilan transparan tanpa biaya tersembunyi.',
-            highlight: 'Rekanan Leasing Resmi OJK',
+            question: 'Apakah bisa beli secara tunai maupun kredit?',
+            answer: 'Tentu. Kami melayani pembelian secara tunai maupun pembiayaan kredit melalui rekanan bank dan perusahaan leasing resmi terdaftar OJK dengan proses yang cepat dan transparan.',
         },
         {
-            icon: Wrench,
-            title: 'Servis & Suku Cadang',
-            desc: 'Dukungan bengkel resmi dan suku cadang asli untuk kenyamanan jangka panjang.',
-            highlight: 'Mekanik Bersertifikat',
+            question: 'Bagaimana cara memesan atau bertanya soal unit?',
+            answer: 'Anda dapat langsung menghubungi tim sales kami melalui tombol WhatsApp yang tersedia di halaman ini untuk konsultasi ketersediaan unit, varian warna, maupun jadwal kunjungan showroom.',
+        },
+        {
+            question: 'Apakah unit ready stock dan bisa test ride?',
+            answer: 'Sebagian besar unit favorit tersedia ready stock di showroom kami. Anda juga dapat menjadwalkan sesi uji coba (test ride) di lintasan khusus showroom melalui tim sales kami.',
+        },
+        {
+            question: 'Apakah dokumen STNK dan BPKB dijamin asli?',
+            answer: 'Ya, 100% dokumen kendaraan seperti faktur resmi, STNK, dan BPKB diurus melalui jalur resmi dan dijamin keaslian serta keabsahannya.',
+        },
+        {
+            question: 'Apakah melayani pengiriman ke luar kota atau ekspor?',
+            answer: 'Ya, kami melayani pengiriman aman menggunakan armada towing tertutup ke berbagai wilayah di Indonesia serta layanan ekspor unit sesuai ketentuan yang berlaku.',
         },
     ];
 
     const activeSlide = BACKGROUND_SLIDES[heroSlide];
+    const whatsappUrl = getWhatsAppUrl(WHATSAPP_DEFAULT_MESSAGE);
 
     return (
         <div className="w-full pb-16">
@@ -89,7 +112,7 @@ export const HomeSection: React.FC<HomeSectionProps> = ({
                     <div className="inline-flex items-center gap-2 self-start rounded-full border border-white/20 bg-white/10 px-4 py-1.5 backdrop-blur-md">
                         <span className="h-2 w-2 rounded-full bg-red-500" />
                         <span className="text-xs font-bold tracking-wide text-white">
-                            Dealer Resmi 8 Brand Sepeda Motor Indonesia
+                            Exportir Resmi 8 Brand Sepeda Motor Indonesia
                         </span>
                     </div>
 
@@ -104,10 +127,21 @@ export const HomeSection: React.FC<HomeSectionProps> = ({
 
                         <p className="mt-4 max-w-2xl text-sm sm:text-base text-slate-200 leading-relaxed">
                             Selamat datang di Global Padjajaran Otomotif. Kami menyediakan pilihan lengkap 8 merek motor
-                            ternama dengan jaminan garansi pabrikan, unit ready stock, serta proses kredit yang cepat dan transparan.
+                            ternama dengan jaminan garansi pabrikan, unit ready stock, serta proses pemesanan yang cepat dan transparan.
                         </p>
 
+                        {/* CTAs: [WhatsApp] di KIRI, [Lihat Katalog Motor ->] di KANAN */}
                         <div className="mt-7 flex flex-wrap items-center gap-3">
+                            <a
+                                href={whatsappUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-2 rounded border border-white/25 bg-white/10 px-5 py-3 font-heading text-sm font-semibold text-white backdrop-blur-md transition-colors hover:bg-white/20"
+                            >
+                                <WhatsAppIcon className="h-4 w-4 text-emerald-400" />
+                                <span>WhatsApp</span>
+                            </a>
+
                             <button
                                 onClick={() => onNavigateToProduct('ALL', 'ALL')}
                                 className="inline-flex items-center gap-2 rounded bg-[#A31212] px-6 py-3 font-heading text-sm font-bold text-white transition-colors hover:bg-[#850E0E]"
@@ -115,15 +149,6 @@ export const HomeSection: React.FC<HomeSectionProps> = ({
                                 <span>Lihat Katalog Motor</span>
                                 <ArrowRight className="h-4 w-4" />
                             </button>
-
-                            {onOpenCreditCalc && (
-                                <button
-                                    onClick={onOpenCreditCalc}
-                                    className="rounded border border-white/25 bg-white/10 px-5 py-3 font-heading text-sm font-semibold text-white backdrop-blur-md transition-colors hover:bg-white/20"
-                                >
-                                    Simulasi Cicilan Kredit
-                                </button>
-                            )}
                         </div>
                     </div>
 
@@ -172,7 +197,7 @@ export const HomeSection: React.FC<HomeSectionProps> = ({
                 </div>
             </section>
 
-            {/* 2. BRAND STRIP (8 RESMI - Clean White Surface) */}
+            {/* 2. BRAND STRIP (8 RESMI) */}
             <section className="mx-auto max-w-7xl px-4 pt-10 sm:px-6 lg:px-8">
                 <div className="rounded-lg border border-slate-200 bg-slate-50/80 p-5">
                     <div className="mb-3.5 flex items-center justify-between text-xs font-bold tracking-wider text-slate-500 uppercase">
@@ -181,87 +206,47 @@ export const HomeSection: React.FC<HomeSectionProps> = ({
                     </div>
 
                     <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2.5">
-                        {BRANDS.map((brand) => {
-                            const isActive = selectedBrand === brand.name;
-                            return (
-                                <button
-                                    key={brand.name}
-                                    onClick={() => {
-                                        setSelectedBrand(brand.name);
-                                        document.getElementById('mini-preview-section')?.scrollIntoView({ behavior: 'smooth' });
-                                    }}
-                                    className={`rounded-md border px-3 py-2.5 text-center transition-colors ${
-                                        isActive
-                                            ? 'border-[#A31212] bg-[#A31212] text-white'
-                                            : 'border-slate-200 bg-white text-[#0F172A] hover:border-[#A31212]'
-                                    }`}
-                                >
-                                    <span className="block font-heading text-xs sm:text-sm font-bold">{brand.name}</span>
-                                    <span className={`mt-0.5 block text-[11px] ${isActive ? 'text-white/80' : 'text-slate-500'}`}>
-                                        {brand.country}
-                                    </span>
-                                </button>
-                            );
-                        })}
+                        {BRANDS.map((brand) => (
+                            <button
+                                key={brand.name}
+                                onClick={() => onNavigateToProduct(brand.name, 'ALL')}
+                                className="rounded-md border border-slate-200 bg-white px-3 py-2.5 text-center text-[#0F172A] transition-colors hover:border-[#A31212]"
+                            >
+                                <span className="block font-heading text-xs sm:text-sm font-bold">{brand.name}</span>
+                                <span className="mt-0.5 block text-[11px] text-slate-500">{brand.country}</span>
+                            </button>
+                        ))}
                     </div>
                 </div>
             </section>
 
-            {/* 3. MINI PREVIEW MOTOR (KOLEKSI PILIHAN - Clean White) */}
+            {/* 3. MINI PREVIEW MOTOR (4 UNGGULAN SAJA, TANPA FILTER BRAND) */}
             <section id="mini-preview-section" className="mx-auto max-w-7xl px-4 pt-12 sm:px-6 lg:px-8">
-                <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-200 pb-5 mb-7">
-                    <div>
-                        <span className="block text-xs font-bold text-[#A31212] uppercase tracking-wider mb-1">
-                            Koleksi Unggulan Dealer
-                        </span>
-                        <h2 className="font-heading text-2xl sm:text-3xl font-extrabold text-[#0F172A]">
-                            Koleksi Motor Pilihan
-                        </h2>
-                        <p className="text-sm text-slate-600 mt-1 max-w-md">
-                            Model favorit pilihan konsumen yang siap dikirim ke rumah Anda.
-                        </p>
-                    </div>
-
-                    {/* Brand Filter Pills */}
-                    <div className="flex items-center gap-1.5 overflow-x-auto pb-1 max-w-full">
-                        {brandFilterList.map((brand) => {
-                            const isActive = selectedBrand === brand;
-                            return (
-                                <button
-                                    key={brand}
-                                    onClick={() => setSelectedBrand(brand)}
-                                    className={`shrink-0 rounded px-3.5 py-1.5 text-xs font-semibold transition-colors ${
-                                        isActive
-                                            ? 'bg-[#A31212] text-white'
-                                            : 'bg-slate-100 text-[#0F172A] hover:bg-slate-200'
-                                    }`}
-                                >
-                                    {brand}
-                                </button>
-                            );
-                        })}
-                    </div>
+                <div className="border-b border-slate-200 pb-5 mb-7">
+                    <span className="block text-xs font-bold text-[#A31212] uppercase tracking-wider mb-1">
+                        Koleksi Unggulan Exportir
+                    </span>
+                    <h2 className="font-heading text-2xl sm:text-3xl font-extrabold text-[#0F172A]">
+                        Koleksi Motor Pilihan
+                    </h2>
+                    <p className="text-sm text-slate-600 mt-1 max-w-xl">
+                        Empat model unggulan pilihan konsumen yang siap dikirim ke rumah Anda.
+                    </p>
                 </div>
 
-                {filteredMiniUnits.length > 0 ? (
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-                        {filteredMiniUnits.map((motor) => (
-                            <MotorcycleCard
-                                key={motor.id}
-                                motor={motor}
-                                onSelect={onSelectMotorcycle}
-                            />
-                        ))}
-                    </div>
-                ) : (
-                    <div className="rounded-lg border border-slate-200 bg-slate-50 p-10 text-center text-sm text-slate-500">
-                        Tidak ada unit yang cocok untuk brand {selectedBrand}.
-                    </div>
-                )}
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                    {featuredUnits.map((motor) => (
+                        <MotorcycleCard
+                            key={motor.id}
+                            motor={motor}
+                            onSelect={onSelectMotorcycle}
+                        />
+                    ))}
+                </div>
 
                 <div className="mt-8 flex justify-center">
                     <button
-                        onClick={() => onNavigateToProduct(selectedBrand, 'ALL')}
+                        onClick={() => onNavigateToProduct('ALL', 'ALL')}
                         className="inline-flex items-center gap-2 rounded border border-slate-300 bg-white px-5 py-2.5 font-heading text-xs font-bold text-[#0F172A] hover:border-[#A31212] hover:text-[#A31212] transition-colors"
                     >
                         <span>Lihat Seluruh Katalog Motor ({MOTORCYCLES.length} Unit Tersedia)</span>
@@ -270,43 +255,135 @@ export const HomeSection: React.FC<HomeSectionProps> = ({
                 </div>
             </section>
 
-            {/* 4. SECTION "WHY CHOOSE US" (Clean White & Navy) */}
-            <section className="mx-auto max-w-7xl px-4 pt-14 sm:px-6 lg:px-8">
-                <div className="border-t border-slate-200 pt-10">
-                    <div className="mb-7">
-                        <span className="block text-xs font-bold text-[#A31212] uppercase tracking-wider mb-1">
+            {/* 4. SECTION "WHY CHOOSE US" (ZIG-ZAG VERTICAL LAYOUT) */}
+            <section className="mx-auto max-w-7xl px-4 pt-16 sm:px-6 lg:px-8">
+                <div className="border-t border-slate-200 pt-12">
+                    {/* Centered Title & Subtitle */}
+                    <div className="mx-auto max-w-2xl text-center mb-12">
+                        <span className="block text-xs font-bold text-[#A31212] uppercase tracking-wider mb-1.5">
                             Keunggulan Showroom Kami
                         </span>
                         <h2 className="font-heading text-2xl sm:text-3xl font-extrabold text-[#0F172A]">
                             Mengapa Memilih Global Padjajaran Otomotif?
                         </h2>
+                        <p className="mt-2.5 text-sm text-slate-600 leading-relaxed">
+                            Komitmen kami menghadirkan unit berkualitas resmi, proses transaksi transparan, serta dukungan purna jual terpercaya.
+                        </p>
                     </div>
 
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
-                        {advantages.map((item) => {
-                            const Icon = item.icon;
+                    {/* Zig-Zag Rows */}
+                    <div className="space-y-12 lg:space-y-16">
+                        {whyChooseUsItems.map((item, idx) => {
+                            const isEven = idx % 2 === 1;
                             return (
                                 <div
                                     key={item.title}
-                                    className="flex flex-col justify-between rounded-lg border border-slate-200 bg-white p-6 hover:border-[#A31212] transition-colors"
+                                    className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center"
                                 >
-                                    <div>
-                                        <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-lg bg-[#A31212] text-white">
-                                            <Icon className="h-5 w-5" />
+                                    {/* Placeholder Photo (4:3) — Always on top on mobile; alternates left/right on desktop */}
+                                    <div
+                                        className={`lg:col-span-6 order-1 ${
+                                            isEven ? 'lg:order-2' : 'lg:order-1'
+                                        }`}
+                                    >
+                                        {/* TODO: Ganti placeholder ini dengan foto showroom asli (<img src="..." alt={item.title} className="aspect-[4/3] w-full rounded-xl object-cover" />) */}
+                                        <div className="flex aspect-[4/3] w-full items-center justify-center rounded-xl border border-slate-200 bg-gradient-to-br from-[#0F172A] to-[#1E293B] p-6 text-center">
+                                            <span className="font-heading text-sm font-bold text-white/80">
+                                                {item.photoLabel}
+                                            </span>
                                         </div>
-                                        <h3 className="font-heading text-base font-bold text-[#0F172A]">
+                                    </div>
+
+                                    {/* Text Column */}
+                                    <div
+                                        className={`lg:col-span-6 order-2 space-y-3 ${
+                                            isEven ? 'lg:order-1' : 'lg:order-2'
+                                        }`}
+                                    >
+                                        <h3 className="font-heading text-xl sm:text-2xl font-extrabold text-[#0F172A]">
                                             {item.title}
                                         </h3>
-                                        <p className="mt-2 text-xs leading-relaxed text-slate-600">
+                                        <p className="text-sm sm:text-base leading-relaxed text-slate-600">
                                             {item.desc}
                                         </p>
+                                        <div className="pt-1">
+                                            <span className="inline-block rounded bg-red-50 border border-red-200 px-3 py-1 text-xs font-bold text-[#A31212]">
+                                                {item.highlight}
+                                            </span>
+                                        </div>
                                     </div>
-                                    <span className="mt-5 block text-[11px] font-bold text-[#A31212]">
-                                        {item.highlight}
-                                    </span>
                                 </div>
                             );
                         })}
+                    </div>
+                </div>
+            </section>
+
+            {/* 5. SECTION FAQ / TANYA JAWAB */}
+            <section id="faq-section" className="mx-auto max-w-4xl px-4 pt-16 sm:px-6 lg:px-8">
+                <div className="border-t border-slate-200 pt-12">
+                    <div className="text-center mb-8">
+                        <span className="block text-xs font-bold text-[#A31212] uppercase tracking-wider mb-1">
+                            FAQ
+                        </span>
+                        <h2 className="font-heading text-2xl sm:text-3xl font-extrabold text-[#0F172A]">
+                            Pertanyaan yang Sering Diajukan
+                        </h2>
+                    </div>
+
+                    <div className="divide-y divide-slate-200 rounded-xl border border-slate-200 bg-white">
+                        {faqItems.map((faq, idx) => {
+                            const isOpen = openFaqIndex === idx;
+                            return (
+                                <div key={faq.question} className="px-5 py-4">
+                                    <button
+                                        type="button"
+                                        onClick={() => setOpenFaqIndex(isOpen ? null : idx)}
+                                        aria-expanded={isOpen}
+                                        className="flex w-full items-center justify-between gap-4 text-left"
+                                    >
+                                        <span className="font-heading text-sm sm:text-base font-bold text-[#0F172A]">
+                                            {faq.question}
+                                        </span>
+                                        <span className="shrink-0 rounded border border-slate-200 p-1 text-[#A31212]">
+                                            {isOpen ? (
+                                                <Minus className="h-4 w-4" />
+                                            ) : (
+                                                <Plus className="h-4 w-4" />
+                                            )}
+                                        </span>
+                                    </button>
+
+                                    <div
+                                        className={`grid transition-all duration-200 ease-out ${
+                                            isOpen ? 'grid-rows-[1fr] opacity-100 mt-2.5' : 'grid-rows-[0fr] opacity-0'
+                                        }`}
+                                    >
+                                        <div className="overflow-hidden">
+                                            <p className="text-xs sm:text-sm leading-relaxed text-slate-600">
+                                                {faq.answer}
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            );
+                        })}
+                    </div>
+
+                    {/* FAQ Bottom CTA */}
+                    <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3 rounded-xl border border-slate-200 bg-slate-50 p-5 text-center sm:text-left">
+                        <p className="text-sm font-semibold text-[#0F172A]">
+                            Masih ada pertanyaan? Hubungi kami via WhatsApp
+                        </p>
+                        <a
+                            href={whatsappUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-2 rounded bg-[#A31212] px-4 py-2 text-xs font-bold text-white hover:bg-[#850E0E] transition-colors"
+                        >
+                            <WhatsAppIcon className="h-4 w-4" />
+                            <span>Chat WhatsApp</span>
+                        </a>
                     </div>
                 </div>
             </section>
