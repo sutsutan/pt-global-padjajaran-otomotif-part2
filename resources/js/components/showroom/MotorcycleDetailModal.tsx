@@ -34,9 +34,9 @@ export const MotorcycleDetailModal: React.FC<MotorcycleDetailModalProps> = ({
 
     return (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 overflow-y-auto">
-            <div onClick={onClose} className="fixed inset-0 bg-black/50 backdrop-blur-sm" />
+            <div onClick={onClose} className="fixed inset-0 bg-black/60" />
 
-            <div className="relative z-10 w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-lg border border-slate-200 bg-white/95 backdrop-blur-md text-[#0F172A] shadow-xl">
+            <div className="relative z-10 w-full max-w-3xl max-h-[90vh] overflow-y-auto overscroll-contain rounded-lg border border-slate-200 bg-white text-[#0F172A] shadow-xl">
                 <div className="sticky top-0 z-20 flex items-center justify-between border-b border-slate-200 bg-white px-6 py-4">
                     <span className="text-xs font-bold text-[#A31212]">
                         {motorcycle.brand} · {motorcycle.category}
@@ -51,7 +51,7 @@ export const MotorcycleDetailModal: React.FC<MotorcycleDetailModalProps> = ({
                 </div>
 
                 <div className="p-6 space-y-6">
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
                         <MotorcyclePlaceholder
                             brand={motorcycle.brand}
                             category={motorcycle.category}
@@ -63,12 +63,9 @@ export const MotorcycleDetailModal: React.FC<MotorcycleDetailModalProps> = ({
                             <h2 className="font-heading text-2xl font-extrabold text-[#0F172A]">
                                 {motorcycle.name}
                             </h2>
-                            <p className="mt-3 text-xs sm:text-sm leading-relaxed text-slate-600">
-                                {motorcycle.description}
-                            </p>
 
-                            <div className="mt-4 pt-3 border-t border-slate-100">
-                                <span className="block text-xs font-semibold text-slate-500 mb-1.5">
+                            <div className="mt-4 pt-4 border-t border-slate-100">
+                                <span className="block text-xs font-semibold text-slate-500 mb-2">
                                     Warna Tersedia:
                                 </span>
                                 <div className="flex flex-wrap gap-1.5">

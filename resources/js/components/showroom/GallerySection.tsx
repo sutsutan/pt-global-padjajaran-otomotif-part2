@@ -82,10 +82,10 @@ export const GallerySection: React.FC = () => {
                 <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
                     <div
                         onClick={() => setActiveLightboxItem(null)}
-                        className="fixed inset-0 bg-black/50 backdrop-blur-sm"
+                        className="fixed inset-0 bg-black/60"
                     />
 
-                    <div className="relative z-10 w-full max-w-xl rounded-lg border border-slate-200 bg-white/95 backdrop-blur-md p-6 text-[#0F172A] shadow-xl">
+                    <div className="relative z-10 w-full max-w-xl rounded-lg border border-slate-200 bg-white p-6 text-[#0F172A] shadow-xl">
                         <div className="flex items-center justify-between border-b border-slate-200 pb-3 mb-4">
                             <span className="text-xs font-bold text-[#A31212]">
                                 {activeLightboxItem.category} · {activeLightboxItem.locationBadge}
