@@ -1,0 +1,206 @@
+{
+  "yamaha-nmax-turbo": {
+    "name": "NMAX Turbo 155 Tech MAX",
+    "folder": "Yamaha-nmax-tech-turbo",
+    "defaultImage": "Yamaha_nmax_turbo_Magma-black.png",
+    "colors": {
+      "Magma Black": "Yamaha_nmax_turbo_Magma-black.png",
+      "Elixir Dark Silver": "Yamaha_nmax_turbo_Elixir-dark-silver.png",
+      "Ceramic White": "Yamaha_nmax_turbo_Ceramic-grey.png"
+    }
+  },
+  "yamaha-xsr-155": {
+    "name": "XSR 155",
+    "folder": "Yamaha-xsr-155",
+    "defaultImage": "Yamaha_xsr_155_Metallic-black-elegance.png",
+    "colors": {
+      "Metallic Black Elegance": "Yamaha_xsr_155_Metallic-black-elegance.png",
+      "Matte Silver Premium": "Yamaha_xsr_155_Matte-silver-premium.png",
+      "Matte Brown Authentic": "Yamaha_xsr_155_Metallic-brown-authentic.png"
+    }
+  },
+  "yamaha-r15-connected": {
+    "name": "YZF-R15 Connected",
+    "folder": "Yamaha-yzf-r15",
+    "defaultImage": "Yamaha_yzf_r15-Blue.png",
+    "colors": {
+      "Blue": "Yamaha_yzf_r15-Blue.png",
+      "Black": "Yamaha_yzf_r15-Black.png"
+    }
+  },
+  "yamaha-aerox-155": {
+    "name": "Aerox 155 Connected/ABS",
+    "folder": "Yamaha-aerox-155",
+    "defaultImage": "Yamaha_aerox_155-Maxi-signature.png",
+    "colors": {
+      "Metallic Black": null,
+      "Racing Red": null
+    }
+  },
+  "suzuki-vstrom-250sx": {
+    "name": "V-Strom 250SX",
+    "folder": "Suzuki_V-Storm_250SX",
+    "defaultImage": "Suzuki_V-Strom_250SX_Met-sonoma-red.webp",
+    "colors": {
+      "Met Sonomia Red": "Suzuki_V-Strom_250SX_Met-sonoma-red.webp",
+      "Champion Yellow": "Suzuki_V-Strom_250SX_Champion-yellow.png",
+      "Glass Sparkle Black": "Suzuki_V-Strom_250SX_Glass-sparkle-black.png"
+    }
+  },
+  "suzuki-burgman-125ex": {
+    "name": "Burgman Street 125EX",
+    "folder": "Burgman-Street-125EX",
+    "defaultImage": "Suzuki_burgman_street_125ex-metallic-matt-stellar-blue.webp",
+    "colors": {
+      "Metallic Matt Stellar Blue": "Suzuki_burgman_street_125ex-metallic-matt-stellar-blue.webp",
+      "Metallic Royal Bronze": "Suzuki_burgman_street_125ex-metallic-royal-bronze.webp",
+      "Metallic Matt Black": "Suzuki_burgman_street_125ex-metallic-matt-black.webp"
+    }
+  },
+  "suzuki-gsx-r150": {
+    "name": "GSX-R150 Keyless Ignition System",
+    "folder": "GSX-R150-Keyless-Ignition-System",
+    "defaultImage": "gsx-150-titan-black.png",
+    "colors": {
+      "Titan Black": "gsx-150-titan-black.png",
+      "Brillian White - Met Triton Blue": "gsx-150-brillian-white-met-triton-blue.png"
+    }
+  },
+  "honda-cbr250rr-sp": {
+    "name": "CBR250RR SP Quick Shifter",
+    "folder": "CBR250RR-SP-Quick Shifter",
+    "defaultImage": "cbr-250rr-qs-honda-racing-red.png",
+    "colors": {
+      "Honda Racing Red": "cbr-250rr-qs-honda-racing-red.png",
+      "Honda Tricolor": "cbr-250rr-qs-honda-tricolor.png",
+      "Bravery Red Black": "cbr-250rr-qs-bravery-red-black.png"
+    }
+  },
+  "honda-pcx-160-abs": {
+    "name": "PCX 160 ABS Luxury",
+    "folder": "PCX-160-ABS-Luxury",
+    "defaultImage": "pcx_phenomenal-matte-red.webp",
+    "colors": {
+      "Phenomenal Matte Red": "pcx_phenomenal-matte-red.webp",
+      "Phenomenal White": "pcx_phenomenal-white.webp",
+      "Phenomenal Matte Silver": "pcx_phenomenal-matte-silver.webp",
+      "Phenomenal Matte Black": "pcx_phenomenal-matte-black.webp"
+    }
+  },
+  "honda-em1-e-plus": {
+    "name": "EM1 e: Plus EV Smart Scooter",
+    "folder": "EM1-Plus-EV-Smart-Scooter",
+    "defaultImage": "em1_excellent-matte-silver.webp",
+    "colors": {
+      "Excellent Matte Silver": "em1_excellent-matte-silver.webp",
+      "Innovative White": "em1_innovative-white.webp",
+      "Smart Red": "em1_smart-red.webp"
+    }
+  },
+  "kawasaki-zx25r-abs": {
+    "name": "Ninja ZX-25R ABS SE",
+    "folder": "Ninja-ZX-25R-ABS-SE",
+    "defaultImage": "zx_candy-persimmon-red.png",
+    "colors": {
+      "Candy Persimmon Red": "zx_candy-persimmon-red.png",
+      "Candy Plasma Blue": "zx_candy-plasma-blue.png"
+    }
+  },
+  "kawasaki-klx230-se": {
+    "name": "KLX230 SE Dual Purpose",
+    "folder": "KLX230-SE-Dual-Purpose",
+    "defaultImage": "klx_bright-white.png",
+    "colors": {
+      "Bright White": "klx_bright-white.png"
+    }
+  },
+  "kawasaki-w175-black-style": {
+    "name": "W175 SE Black Style Retro",
+    "folder": "W175-SE-BLACK STYLE",
+    "defaultImage": "w175_Metallic-spark-black.png",
+    "colors": {
+      "Metallic Spark Black": "w175_Metallic-spark-black.png"
+    }
+  },
+  "wmoto-rt3-250": {
+    "name": "WMoto RT3",
+    "folder": "WMOTO-RT3S",
+    "defaultImage": "rt3s_blue.png",
+    "colors": {
+      "Blue": "rt3s_blue.png",
+      "Gray": "rt3s_grey.png",
+      "Red": "rt3s_red.png"
+    }
+  },
+  "wmoto-draco-250": {
+    "name": "WMoto Draco 250i",
+    "folder": "WMOTO-DRACO",
+    "defaultImage": "draco_black.png",
+    "colors": {
+      "Obsidian Black": "draco_black.png",
+      "Cyber Neon Red": "draco_red.png"
+    }
+  },
+  "wmoto-f15": {
+    "name": "WMoto F15",
+    "folder": "WMoto-F15",
+    "defaultImage": "f15_turquois.png",
+    "colors": {
+      "Turquoise": "f15_turquois.png",
+      "Gold": "f15_gold.png",
+      "Blue": "f15_blue.png"
+    }
+  },
+  "sm-sport-v16": {
+    "name": "SM Sport V16",
+    "folder": "SM Sport V16 Plus",
+    "defaultImage": "v16_black.png",
+    "colors": {
+      "Black": "v16_black.png",
+      "Silver": "v16_silver.png"
+    }
+  },
+  "sm-sport-sm3-400": {
+    "name": "SM Sport SM3",
+    "folder": "SM Sport SM3",
+    "defaultImage": "sm3_Green-and-black.png",
+    "colors": {
+      "Green and Black": "sm3_Green-and-black.png"
+    }
+  },
+  "sm-sport-e-classic": {
+    "name": "SM Sport E-Classic",
+    "folder": "SM Sport E-Classic",
+    "defaultImage": "eclassic_White.png",
+    "colors": {
+      "White": "eclassic_White.png",
+      "Yellow": "eclassic_Yellow.png"
+    }
+  },
+  "yadea-keeness": {
+    "name": "Yadea Keeness Electric Naked Sport",
+    "folder": "Yadea Keeness Electric Naked Sport",
+    "defaultImage": "keenes_White.png",
+    "colors": {
+      "White": "keenes_White.png"
+    }
+  },
+  "yadea-e8s-pro": {
+    "name": "Yadea E8S Pro TTFAR 150km",
+    "folder": "Yadea E8S Pro TTFAR 150km",
+    "defaultImage": "e8s_Blue.jpg",
+    "colors": {
+      "Blue": "e8s_Blue.jpg"
+    }
+  },
+  "yadea-t9": {
+    "name": "Yadea T9 Smart Commuter EV",
+    "folder": "Yadea T9 Smart Commuter EV",
+    "defaultImage": "t9_red.png",
+    "colors": {
+      "Red": "t9_red.png",
+      "Blue": "t9_blue.png",
+      "Grey": "t9_grey.png"
+    }
+  }
+}

@@ -1,3 +1,6 @@
+import motorAssetsJson from './motor-assets.json';
+import { getEncodedAssetUrl } from '@/config/assets';
+
 export type BrandName = 
     | 'Yamaha'
     | 'Suzuki'
@@ -5,8 +8,7 @@ export type BrandName =
     | 'Kawasaki'
     | 'WMoto'
     | 'SM Sport'
-    | 'Yadea'
-    | 'HTM';
+    | 'Yadea';
 
 export type VehicleCategory = 
     | 'Matic'
@@ -35,7 +37,20 @@ export interface Motorcycle {
     colors: string[];
     featured: boolean;
     description: string;
+    image: string | null;
+    colorImages: Record<string, string | null>;
 }
+
+type RawMotorcycle = Omit<Motorcycle, 'image' | 'colorImages'>;
+
+interface MotorAssetEntry {
+    name: string;
+    folder: string | null;
+    defaultImage: string | null;
+    colors: Record<string, string | null>;
+}
+
+const MOTOR_ASSETS = motorAssetsJson as Record<string, MotorAssetEntry>;
 
 export interface BrandInfo {
     name: BrandName;
@@ -43,9 +58,20 @@ export interface BrandInfo {
     tagline: string;
     category: string;
     badgeColor: string;
+    logoUrl: string;
 }
 
-export const BRANDS: BrandInfo[] = [
+const BRAND_LOGO_FILES: Record<BrandName, string> = {
+    Yamaha: 'yamaha.png',
+    Suzuki: 'suzuki.png',
+    Honda: 'honda.png',
+    Kawasaki: 'kawasaki.png',
+    WMoto: 'wmoto.png',
+    'SM Sport': 'sm-sport.png',
+    Yadea: 'yadea.png',
+};
+
+export const BRANDS: BrandInfo[] = ([
     {
         name: 'Yamaha',
         country: 'Jepang',
@@ -95,16 +121,12 @@ export const BRANDS: BrandInfo[] = [
         category: 'Smart Long-Range Electric Mobility',
         badgeColor: 'border-teal-500/30 text-teal-300 bg-teal-500/10',
     },
-    {
-        name: 'HTM',
-        country: 'Tech Mobility',
-        tagline: 'High-Tech Urban Mobility',
-        category: 'Electric Commercial & Multi-Purpose',
-        badgeColor: 'border-purple-500/30 text-purple-400 bg-purple-500/10',
-    },
-];
+] as Omit<BrandInfo, 'logoUrl'>[]).map((brand) => ({
+    ...brand,
+    logoUrl: getEncodedAssetUrl('Logo brand motor', BRAND_LOGO_FILES[brand.name]),
+}));
 
-export const MOTORCYCLES: Motorcycle[] = [
+const RAW_MOTORCYCLES: RawMotorcycle[] = [
     // ==================== YAMAHA ====================
     {
         id: 'yamaha-nmax-turbo',
@@ -191,7 +213,7 @@ export const MOTORCYCLES: Motorcycle[] = [
     {
         id: 'suzuki-vstrom-250sx',
         brand: 'Suzuki',
-        name: 'V-Strom 250SX Adventure',
+        name: 'V-Strom 250SX',
         category: 'Adventure',
         isElectric: false,
         tag: 'Dual Purpose Ready',
@@ -204,7 +226,7 @@ export const MOTORCYCLES: Motorcycle[] = [
         weight: '167 kg',
         topSpeed: '135 km/h',
         warranty: 'Garansi Mesin Suzuki 3 Tahun',
-        colors: ['Champion Yellow No.2', 'Pearl Blaze Orange', 'Glass Sparkle Black'],
+        colors: ['Met Sonomia Red', 'Champion Yellow', 'Glass Sparkle Black'],
         featured: true,
         description: 'Tunggangi petualangan tanpa batas dengan ground clearance 205mm, pendingin oli SOCS legendaris, dan posisi berkendara ergonomis jarak jauh.',
     },
@@ -224,14 +246,14 @@ export const MOTORCYCLES: Motorcycle[] = [
         weight: '111 kg',
         topSpeed: '105 km/h',
         warranty: 'Garansi Resmi Suzuki 3 Tahun',
-        colors: ['Metallic Matte Platinum Silver', 'Metallic Royal Bronze', 'Matte Black'],
+        colors: ['Metallic Matt Stellar Blue', 'Metallic Royal Bronze', 'Metallic Matt Black'],
         featured: false,
         description: 'Skuter elegan bertubuh bongsor dengan dek kaki lapang, bagasi 21.5 liter yang luas, dan teknologi silent starter berstandar Eropa.',
     },
     {
         id: 'suzuki-gsx-r150',
         brand: 'Suzuki',
-        name: 'GSX-R150 Keyless Ignition',
+        name: 'GSX-R150 Keyless Ignition System',
         category: 'Sport',
         isElectric: false,
         tag: 'High RPM DOHC',
@@ -244,7 +266,7 @@ export const MOTORCYCLES: Motorcycle[] = [
         weight: '131 kg',
         topSpeed: '145 km/h',
         warranty: 'Garansi Mesin 3 Tahun',
-        colors: ['Titan Black', 'Solarize Silver - Triton Blue', 'Stronger Red'],
+        colors: ['Titan Black', 'Brillian White - Met Triton Blue'],
         featured: false,
         description: 'Motor sport fairing teringan di kelasnya dengan karakter putaran atas dahsyat hingga 12.000 rpm dan fitur pengaman Keyless cerdas.',
     },
@@ -266,7 +288,7 @@ export const MOTORCYCLES: Motorcycle[] = [
         weight: '168 kg',
         topSpeed: '175 km/h',
         warranty: 'Garansi Mesin & Rangka Honda 5 Tahun',
-        colors: ['Honda Racing Red (Tricolor)', 'Mystic Black', 'Bravery Red Black'],
+        colors: ['Honda Racing Red', 'Honda Tricolor', 'Bravery Red Black'],
         featured: true,
         description: 'Mahakarya supersport 250cc twin-cylinder paling bertenaga di kelasnya dengan Throttle by Wire, suspensi inverted Showa SFF-BP, dan assist/slipper clutch.',
     },
@@ -286,7 +308,7 @@ export const MOTORCYCLES: Motorcycle[] = [
         weight: '132 kg',
         topSpeed: '118 km/h',
         warranty: 'Garansi Rangka 5 Tahun Tanpa Batas Jarak',
-        colors: ['Imperial Matte Blue', 'Wonderful White', 'Majestic Matte Red'],
+        colors: ['Phenomenal Matte Red', 'Phenomenal White', 'Phenomenal Matte Silver', 'Phenomenal Matte Black'],
         featured: false,
         description: 'Standar kemewahan skuter perkotaan dengan mesin 4-katup eSP+ halus bertenaga, sistem kontrol traksi HSTC, dan kompartemen bagasi super luas.',
     },
@@ -315,7 +337,7 @@ export const MOTORCYCLES: Motorcycle[] = [
     {
         id: 'kawasaki-zx25r-abs',
         brand: 'Kawasaki',
-        name: 'Ninja ZX-25R ABS SE (4-Silinder)',
+        name: 'Ninja ZX-25R ABS SE',
         category: 'Sport',
         isElectric: false,
         tag: 'In-Line 4 Screamer',
@@ -328,7 +350,7 @@ export const MOTORCYCLES: Motorcycle[] = [
         weight: '184 kg',
         topSpeed: '197 km/h',
         warranty: 'Garansi Resmi Kawasaki Motor Indonesia',
-        colors: ['Lime Green / Ebony (KRT Edition)', 'Metallic Matte Graphenesteel Gray'],
+        colors: ['Candy Persimmon Red', 'Candy Plasma Blue'],
         featured: false,
         description: 'Satu-satunya monster 250cc 4-silinder segaris di Indonesia. Raungan knalpot melengking hingga 17.000 rpm dipadukan dengan sasis teralis berteknologi WorldSBK.',
     },
@@ -348,7 +370,7 @@ export const MOTORCYCLES: Motorcycle[] = [
         weight: '134 kg',
         topSpeed: '120 km/h',
         warranty: 'Garansi Resmi Kawasaki 1 Tahun',
-        colors: ['Neon Green / Ebony', 'Battle Gray Special Edition'],
+        colors: ['Bright White'],
         featured: false,
         description: 'Motor trail sejati berdimensi proporsional dengan torsi bawah melimpah, suspensi up-side down tangguh, dan ban pacul siap melibas jalur terjal maupun aspal.',
     },
@@ -368,7 +390,7 @@ export const MOTORCYCLES: Motorcycle[] = [
         weight: '126 kg',
         topSpeed: '110 km/h',
         warranty: 'Garansi Resmi Kawasaki',
-        colors: ['Ebony Gloss Black', 'Candy Persimmon Red'],
+        colors: ['Metallic Spark Black'],
         featured: false,
         description: 'Ikon motor retro murni dengan siluet British classic, tangki bensin tetesan air mata, dan kesederhanaan mekanikal yang mudah dikustomisasi.',
     },
@@ -377,7 +399,7 @@ export const MOTORCYCLES: Motorcycle[] = [
     {
         id: 'wmoto-rt3-250',
         brand: 'WMoto',
-        name: 'WMoto RT3 250 Maxi Touring',
+        name: 'WMoto RT3',
         category: 'Matic',
         isElectric: false,
         tag: 'Grand Tourer',
@@ -390,14 +412,14 @@ export const MOTORCYCLES: Motorcycle[] = [
         weight: '194 kg',
         topSpeed: '135 km/h',
         warranty: 'Garansi Mesin Resmi 3 Tahun',
-        colors: ['Midnight Matte Blue', 'Gloss Titanium Gray', 'Glacier White'],
+        colors: ['Blue', 'Gray', 'Red'],
         featured: false,
         description: 'Maxi skuter penjelajah sejati dengan kapasitas tangki raksasa 17 liter, windshield elektrik, keyless smart-fob, dan kenyamanan suspensi bertaraf kontinental.',
     },
     {
         id: 'wmoto-draco-250',
         brand: 'WMoto',
-        name: 'WMoto Draco 250 Streetfighter',
+        name: 'WMoto Draco 250i',
         category: 'Sport',
         isElectric: false,
         tag: 'Aggressive Naked',
@@ -417,7 +439,7 @@ export const MOTORCYCLES: Motorcycle[] = [
     {
         id: 'wmoto-f15',
         brand: 'WMoto',
-        name: 'WMoto F15 Sport Moped',
+        name: 'WMoto F15',
         category: 'Underbone',
         isElectric: false,
         tag: 'Daily Commuter',
@@ -430,7 +452,7 @@ export const MOTORCYCLES: Motorcycle[] = [
         weight: '118 kg',
         topSpeed: '115 km/h',
         warranty: 'Garansi Mesin Resmi 3 Tahun',
-        colors: ['Racing Red', 'Deep Azure Blue', 'Matte Green'],
+        colors: ['Turquoise', 'Gold', 'Blue'],
         featured: false,
         description: 'Bebek sport fungsional dengan efisiensi bahan bakar tinggi, posisi berkendara lincah, dan suku cadang yang terjangkau untuk kebutuhan harian.',
     },
@@ -439,7 +461,7 @@ export const MOTORCYCLES: Motorcycle[] = [
     {
         id: 'sm-sport-v16',
         brand: 'SM Sport',
-        name: 'SM Sport V16 Classic Cruiser 250',
+        name: 'SM Sport V16',
         category: 'Cruiser',
         isElectric: false,
         tag: 'Authentic V-Twin',
@@ -452,14 +474,14 @@ export const MOTORCYCLES: Motorcycle[] = [
         weight: '165 kg',
         topSpeed: '120 km/h',
         warranty: 'Garansi Mesin & Garansi Showroom 3 Tahun',
-        colors: ['Raven Gloss Black', 'Ruby Red Metallic', 'Ivory White'],
+        colors: ['Black', 'Silver'],
         featured: false,
         description: 'Cruiser sejati berkonfigurasi mesin V-Twin dengan dentuman suara berwibawa, setang rileks gaya Amerika, dan aksen kromium industrial berkelas tinggi.',
     },
     {
         id: 'sm-sport-sm3-400',
         brand: 'SM Sport',
-        name: 'SM Sport SM3 Neo-Classic 400',
+        name: 'SM Sport SM3',
         category: 'Sport',
         isElectric: false,
         tag: 'Twin-Cylinder Roadster',
@@ -472,14 +494,14 @@ export const MOTORCYCLES: Motorcycle[] = [
         weight: '186 kg',
         topSpeed: '155 km/h',
         warranty: 'Garansi Resmi 3 Tahun / 30.000 km',
-        colors: ['British Racing Green', 'Stealth Charcoal', 'Heritage Silver'],
+        colors: ['Green and Black'],
         featured: false,
         description: 'Roadster modern bervolume mesin 400cc dengan velg jari-jari tubeless, lampu bundar LED DRL, dan tangki berkapasitas masif 20 liter untuk perjalanan panjang.',
     },
     {
         id: 'sm-sport-e-classic',
         brand: 'SM Sport',
-        name: 'SM Sport E-Classic Retro Electric',
+        name: 'SM Sport E-Classic',
         category: 'Electric',
         isElectric: true,
         tag: 'Vintage EV Icon',
@@ -492,7 +514,7 @@ export const MOTORCYCLES: Motorcycle[] = [
         weight: '86 kg',
         topSpeed: '55 km/h',
         warranty: 'Garansi Baterai 2 Tahun + Dinamo 3 Tahun',
-        colors: ['Vintage Pastel Mint', 'Classic Cream White', 'Midnight Blue'],
+        colors: ['White','Yellow'],
         featured: false,
         description: 'Kombinasi romantis antara siluet bebek klasik tahun 1960-an dengan jantung penggerak listrik hening yang bebas polusi dan super ramah lingkungan.',
     },
@@ -514,7 +536,7 @@ export const MOTORCYCLES: Motorcycle[] = [
         weight: '115 kg',
         topSpeed: '100 km/h',
         warranty: 'Garansi Baterai & Motor Listrik 3 Tahun Resmi',
-        colors: ['Cyberpunk Yellow', 'Gunmetal Dark Gray', 'Arctic White'],
+        colors: ['White'],
         featured: false,
         description: 'Motor sport listrik flagship dunia dengan tenaga instan dahsyat 280 Nm torsi roda, distribusi bobot 50:50 sempurna, dan akselerasi brutal tanpa suara bising.',
     },
@@ -534,7 +556,7 @@ export const MOTORCYCLES: Motorcycle[] = [
         weight: '104 kg',
         topSpeed: '65 km/h',
         warranty: 'Garansi Baterai Graphene 2 Tahun Ganti Baru',
-        colors: ['Matte Space Gray', 'Gloss Glacier Blue', 'Pearl Black'],
+        colors: ['Blue'],
         featured: false,
         description: 'Juara jarak tempuh dengan teknologi baterai graphene eksklusif yang mampu menempuh hingga 150 km sekali cas, ideal untuk mobilitas komersial dan komuter aktif.',
     },
@@ -554,70 +576,29 @@ export const MOTORCYCLES: Motorcycle[] = [
         weight: '98 kg',
         topSpeed: '60 km/h',
         warranty: 'Garansi Komponen Utama 2 Tahun',
-        colors: ['Cosmic Red', 'Deep Space Gray', 'Pure White'],
+        colors: ['Red', 'Blue', 'Grey'],
         featured: false,
         description: 'Desain aerodinamis tajam berfitur pintar dengan lampu LED ganda ultra terang, panel instrumen digital jernih, dan biaya operasional hanya Rp 3.000 per 100 km.',
     },
-
-    // ==================== HTM ====================
-    {
-        id: 'htm-g1-electric',
-        brand: 'HTM',
-        name: 'HTM G1 Heavy-Duty Utility EV',
-        category: 'Electric',
-        isElectric: true,
-        tag: 'Fleet & Utility Heavy-Duty',
-        powertrain: '3000W Heavy-Duty High Torque Hub Motor + 72V 45Ah Lithium Battery',
-        power: '3.0 kW Heavy Duty Power',
-        torque: '150 Nm High Payload Torque',
-        transmission: 'Electronic Reverse + Low/High Gear Range',
-        brakes: 'Heavy Duty Dual Piston Caliper Discs',
-        capacity: 'Baterai Lithium Industrial (Jarak Tempuh 110 km, Muatan 220 kg)',
-        weight: '118 kg',
-        topSpeed: '70 km/h',
-        warranty: 'Garansi Frame 5 Tahun, Baterai 3 Tahun',
-        colors: ['Industrial Matte Graphite', 'Fleet Orange Safety', 'Tough Black'],
-        featured: false,
-        description: 'Kuda beban listrik generasi baru yang dirancang untuk kebutuhan armada niaga dan logistik berdaya angkut tinggi hingga 220 kg dengan gigi mundur elektronis.',
-    },
-    {
-        id: 'htm-eagle-150',
-        brand: 'HTM',
-        name: 'HTM Eagle 150 Dual Sport Trail',
-        category: 'Adventure',
-        isElectric: false,
-        tag: 'Rugged Performer',
-        powertrain: '149.5cc 4-Stroke Air Cooled OHC Heavy-Duty',
-        power: '12.2 PS @ 8.000 rpm',
-        torque: '12.0 Nm @ 6.000 rpm',
-        transmission: 'Manual 5-Percepatan Kompresi Tinggi',
-        brakes: 'Hydraulic Wave Disc Front & Rear',
-        capacity: 'Tangki 9.5 Liter',
-        weight: '122 kg',
-        topSpeed: '105 km/h',
-        warranty: 'Garansi Mesin & Suku Cadang 2 Tahun',
-        colors: ['Tactical Forest Green', 'Desert Sand Yellow', 'Shadow Black'],
-        featured: false,
-        description: 'Motor serbaguna tahan banting untuk perkebunan, jalur berbatu, dan aktivitas operasional lapangan yang menuntut ketahanan mekanik tinggi tanpa kompromi.',
-    },
-    {
-        id: 'htm-urban-flow',
-        brand: 'HTM',
-        name: 'HTM Urban Flow Smart EV',
-        category: 'Electric',
-        isElectric: true,
-        tag: 'Affordable Smart EV',
-        powertrain: '1500W High Efficiency Motor + 60V 30Ah Lithium Removable',
-        power: '1.5 kW Compact Electric',
-        torque: '85 Nm Instant',
-        transmission: 'Single Speed Direct Drive',
-        brakes: 'Front Disc / Rear Drum E-ABS Regenerative',
-        capacity: 'Baterai Lithium Portabel (Jarak Tempuh 80 km)',
-        weight: '82 kg',
-        topSpeed: '55 km/h',
-        warranty: 'Garansi Resmi HTM Indonesia 2 Tahun',
-        colors: ['Minimalist Matte White', 'Gunmetal Slate', 'Cyber Mint'],
-        featured: false,
-        description: 'Skuter listrik kompak seringan bulu dengan baterai yang bisa dicopot untuk diisi ulang di rumah atau kantor, menghadirkan efisiensi mobilitas kota harian.',
-    },
 ];
+
+export const MOTORCYCLES: Motorcycle[] = RAW_MOTORCYCLES.map((motor) => {
+    const assetEntry = MOTOR_ASSETS[motor.id];
+    const folder = assetEntry?.folder ?? null;
+    const defaultImage =
+        folder && assetEntry?.defaultImage
+            ? getEncodedAssetUrl(folder, assetEntry.defaultImage)
+            : null;
+
+    const colorImages: Record<string, string | null> = {};
+    for (const color of motor.colors) {
+        const fileName = assetEntry?.colors?.[color] ?? null;
+        colorImages[color] = folder && fileName ? getEncodedAssetUrl(folder, fileName) : null;
+    }
+
+    return {
+        ...motor,
+        image: defaultImage,
+        colorImages,
+    };
+});

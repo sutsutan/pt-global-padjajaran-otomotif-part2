@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { Motorcycle } from '@/data/motorcycle-data';
 import { MotorcyclePlaceholder } from './MotorcyclePlaceholder';
 import { getWhatsAppUrl } from '@/config/contact';
@@ -15,10 +15,43 @@ export const MotorcycleDetailModal: React.FC<MotorcycleDetailModalProps> = ({
     isOpen,
     onClose,
 }) => {
+    const [selectedColor, setSelectedColor] = useState<string>('');
+    const [imageError, setImageError] = useState<boolean>(false);
+
+    // Reset selected color to first option & preload all color images when modal opens for a motor
+    useEffect(() => {
+        if (!isOpen || !motorcycle) return;
+
+        const firstColor = motorcycle.colors[0] ?? '';
+        setSelectedColor(firstColor);
+        setImageError(false);
+
+        const urlsToPreload = new Set<string>();
+        if (motorcycle.image) urlsToPreload.add(motorcycle.image);
+        Object.values(motorcycle.colorImages).forEach((url) => {
+            if (url) urlsToPreload.add(url);
+        });
+
+        urlsToPreload.forEach((url) => {
+            const img = new Image();
+            img.src = url;
+        });
+    }, [isOpen, motorcycle]);
+
     if (!isOpen || !motorcycle) return null;
 
+    const activeImage =
+        (selectedColor && motorcycle.colorImages[selectedColor]) || motorcycle.image;
+
+    const handleSelectColor = (color: string) => {
+        setSelectedColor(color);
+        setImageError(false);
+    };
+
     const waUrl = getWhatsAppUrl(
-        `Halo Global Padjajaran Otomotif, saya tertarik ingin mengetahui informasi ketersediaan unit ${motorcycle.brand} ${motorcycle.name}. Mohon bantu info proses pembeliannya.`
+        `Halo Global Padjajaran Otomotif, saya tertarik ingin mengetahui informasi ketersediaan unit ${motorcycle.brand} ${motorcycle.name}${
+            selectedColor ? ` (${selectedColor})` : ''
+        }. Mohon bantu info proses pembeliannya.`
     );
 
     const specs = [
@@ -52,12 +85,24 @@ export const MotorcycleDetailModal: React.FC<MotorcycleDetailModalProps> = ({
 
                 <div className="p-6 space-y-6">
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
-                        <MotorcyclePlaceholder
-                            brand={motorcycle.brand}
-                            category={motorcycle.category}
-                            isElectric={motorcycle.isElectric}
-                            modelName={motorcycle.name}
-                        />
+                        {activeImage && !imageError ? (
+                            <div className="flex aspect-[16/10] w-full items-center justify-center overflow-hidden rounded-md border border-slate-200 bg-slate-50 p-3">
+                                <img
+                                    key={activeImage}
+                                    src={activeImage}
+                                    alt={`${motorcycle.name}${selectedColor ? ` - ${selectedColor}` : ''}`}
+                                    onError={() => setImageError(true)}
+                                    className="h-full w-full object-contain animate-in fade-in duration-200"
+                                />
+                            </div>
+                        ) : (
+                            <MotorcyclePlaceholder
+                                brand={motorcycle.brand}
+                                category={motorcycle.category}
+                                isElectric={motorcycle.isElectric}
+                                modelName={motorcycle.name}
+                            />
+                        )}
 
                         <div>
                             <h2 className="font-heading text-2xl font-extrabold text-[#0F172A]">
@@ -68,15 +113,25 @@ export const MotorcycleDetailModal: React.FC<MotorcycleDetailModalProps> = ({
                                 <span className="block text-xs font-semibold text-slate-500 mb-2">
                                     Warna Tersedia:
                                 </span>
-                                <div className="flex flex-wrap gap-1.5">
-                                    {motorcycle.colors.map((c) => (
-                                        <span
-                                            key={c}
-                                            className="rounded border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs text-slate-700"
-                                        >
-                                            {c}
-                                        </span>
-                                    ))}
+                                <div className="flex flex-wrap gap-2">
+                                    {motorcycle.colors.map((color) => {
+                                        const isActive = selectedColor === color;
+                                        return (
+                                            <button
+                                                key={color}
+                                                type="button"
+                                                onClick={() => handleSelectColor(color)}
+                                                aria-pressed={isActive}
+                                                className={`rounded border px-3 py-1.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-[#A31212]/40 ${
+                                                    isActive
+                                                        ? 'border-[#A31212] bg-[#A31212] text-white'
+                                                        : 'border-slate-200 bg-slate-50 text-slate-700 hover:border-[#A31212] hover:text-[#A31212]'
+                                                }`}
+                                            >
+                                                {color}
+                                            </button>
+                                        );
+                                    })}
                                 </div>
                             </div>
                         </div>

@@ -3,55 +3,21 @@ import { GALLERY_ITEMS, GalleryItem } from '@/data/gallery-data';
 import { X, Image as ImageIcon } from 'lucide-react';
 
 export const GallerySection: React.FC = () => {
-    const [selectedCategory, setSelectedCategory] = useState<string>('ALL');
     const [activeLightboxItem, setActiveLightboxItem] = useState<GalleryItem | null>(null);
-
-    const categories = [
-        { label: 'Semua', value: 'ALL' },
-        { label: 'Serah Terima', value: 'Serah Terima' },
-        { label: 'Showroom', value: 'Showroom' },
-        { label: 'Test Ride', value: 'Test Ride' },
-        { label: 'Fasilitas', value: 'Fasilitas' },
-    ];
-
-    const filteredItems = selectedCategory === 'ALL'
-        ? GALLERY_ITEMS
-        : GALLERY_ITEMS.filter((item) => item.category === selectedCategory);
 
     return (
         <div className="mx-auto max-w-7xl px-4 pt-8 pb-20 sm:px-6 lg:px-8">
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-200 pb-6">
-                <div>
-                    <p className="text-xs font-bold uppercase tracking-wider text-[#A31212]">
-                        Dokumentasi
-                    </p>
-                    <h1 className="mt-1 font-heading text-3xl font-extrabold text-[#0F172A]">
-                        Galeri Showroom
-                    </h1>
-                </div>
-
-                <div className="flex items-center gap-1.5 overflow-x-auto pb-1">
-                    {categories.map((cat) => {
-                        const isActive = selectedCategory === cat.value;
-                        return (
-                            <button
-                                key={cat.value}
-                                onClick={() => setSelectedCategory(cat.value)}
-                                className={`shrink-0 rounded px-3.5 py-1.5 text-xs font-semibold transition-colors ${
-                                    isActive
-                                        ? 'bg-[#A31212] text-white'
-                                        : 'bg-slate-100 text-[#0F172A] hover:bg-slate-200'
-                                }`}
-                            >
-                                {cat.label}
-                            </button>
-                        );
-                    })}
-                </div>
+            <div className="border-b border-slate-200 pb-6">
+                <p className="text-xs font-bold uppercase tracking-wider text-[#A31212]">
+                    Dokumentasi
+                </p>
+                <h1 className="mt-1 font-heading text-3xl font-extrabold text-[#0F172A]">
+                    Galeri Showroom
+                </h1>
             </div>
 
             <div className="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-                {filteredItems.map((item) => {
+                {GALLERY_ITEMS.map((item) => {
                     const ratioClass =
                         item.aspectRatio === '4:5' ? 'aspect-[4/5]' :
                         item.aspectRatio === '1:1' ? 'aspect-square' :
@@ -64,14 +30,12 @@ export const GallerySection: React.FC = () => {
                             onClick={() => setActiveLightboxItem(item)}
                             className={`group relative overflow-hidden rounded-lg border border-slate-200 bg-slate-50 text-left transition-colors hover:border-[#A31212] ${item.colSpan}`}
                         >
+                            {/* TODO: Ganti placeholder ini dengan foto gallery asli (<img src="..." alt="[Foto Gallery]" className="h-full w-full object-cover" />) */}
                             <div className={`relative w-full ${ratioClass} flex flex-col items-center justify-center p-6 text-center`}>
                                 <ImageIcon className="h-7 w-7 text-slate-400 mb-2 group-hover:text-[#A31212] transition-colors" />
                                 <p className="font-heading text-sm font-bold text-[#0F172A]">
-                                    {item.title}
+                                    [Foto Gallery]
                                 </p>
-                                <span className="mt-1 text-xs text-slate-500">
-                                    {item.category} · {item.date}
-                                </span>
                             </div>
                         </button>
                     );
@@ -88,7 +52,7 @@ export const GallerySection: React.FC = () => {
                     <div className="relative z-10 w-full max-w-xl rounded-lg border border-slate-200 bg-white p-6 text-[#0F172A] shadow-xl">
                         <div className="flex items-center justify-between border-b border-slate-200 pb-3 mb-4">
                             <span className="text-xs font-bold text-[#A31212]">
-                                {activeLightboxItem.category} · {activeLightboxItem.locationBadge}
+                                Galeri Showroom
                             </span>
                             <button
                                 onClick={() => setActiveLightboxItem(null)}
@@ -99,20 +63,10 @@ export const GallerySection: React.FC = () => {
                             </button>
                         </div>
 
-                        <div className="aspect-video w-full rounded border border-slate-200 bg-slate-50 flex flex-col items-center justify-center p-6 text-center mb-4">
+                        <div className="aspect-video w-full rounded border border-slate-200 bg-slate-50 flex flex-col items-center justify-center p-6 text-center">
                             <ImageIcon className="h-9 w-9 text-slate-400 mb-2" />
-                            <p className="text-sm font-bold text-[#0F172A]">{activeLightboxItem.title}</p>
+                            <p className="text-sm font-bold text-[#0F172A]">[Foto Gallery]</p>
                         </div>
-
-                        <h3 className="font-heading text-lg font-bold text-[#0F172A]">
-                            {activeLightboxItem.title}
-                        </h3>
-                        <p className="mt-2 text-sm text-slate-600 leading-relaxed">
-                            {activeLightboxItem.description}
-                        </p>
-                        <p className="mt-3 text-xs text-slate-400">
-                            {activeLightboxItem.date}
-                        </p>
                     </div>
                 </div>
             )}

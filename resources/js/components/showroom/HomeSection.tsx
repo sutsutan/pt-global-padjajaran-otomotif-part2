@@ -22,6 +22,7 @@ export const HomeSection: React.FC<HomeSectionProps> = ({
 }) => {
     const [heroSlide, setHeroSlide] = useState(0);
     const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
+    const [logoErrors, setLogoErrors] = useState<Record<string, boolean>>({});
 
     useEffect(() => {
         const timer = setInterval(() => {
@@ -67,7 +68,7 @@ export const HomeSection: React.FC<HomeSectionProps> = ({
         },
         {
             question: 'Brand apa saja yang tersedia di showroom?',
-            answer: 'Kami menyediakan 8 brand resmi terkemuka: Yamaha, Suzuki, Honda, Kawasaki, WMoto, SM Sport, Yadea, dan HTM yang mencakup lini konvensional maupun listrik (EV).',
+            answer: 'Kami menyediakan 7 brand resmi terkemuka: Yamaha, Suzuki, Honda, Kawasaki, WMoto, SM Sport, dan Yadea yang mencakup lini konvensional maupun listrik (EV).',
         },
         {
             question: 'Apakah bisa beli secara tunai maupun kredit?',
@@ -197,25 +198,45 @@ export const HomeSection: React.FC<HomeSectionProps> = ({
                 </div>
             </section>
 
-            {/* 2. BRAND STRIP (8 RESMI) */}
+            {/* 2. BRAND STRIP (LOGO BRAND RESMI) */}
             <section className="mx-auto max-w-7xl px-4 pt-10 sm:px-6 lg:px-8">
                 <div className="rounded-lg border border-slate-200 bg-slate-50/80 p-5">
                     <div className="mb-3.5 flex items-center justify-between text-xs font-bold tracking-wider text-slate-500 uppercase">
-                        <span>Pilihan 8 Brand Resmi Terkemuka</span>
+                        <span>Pilihan {BRANDS.length} Brand Resmi Terkemuka</span>
                         <span className="text-[#A31212]">100% Original & Bergaransi</span>
                     </div>
 
-                    <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2.5">
-                        {BRANDS.map((brand) => (
-                            <button
-                                key={brand.name}
-                                onClick={() => onNavigateToProduct(brand.name, 'ALL')}
-                                className="rounded-md border border-slate-200 bg-white px-3 py-2.5 text-center text-[#0F172A] transition-colors hover:border-[#A31212]"
-                            >
-                                <span className="block font-heading text-xs sm:text-sm font-bold">{brand.name}</span>
-                                <span className="mt-0.5 block text-[11px] text-slate-500">{brand.country}</span>
-                            </button>
-                        ))}
+                    <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3">
+                        {BRANDS.map((brand) => {
+                            const hasError = Boolean(logoErrors[brand.name]);
+                            return (
+                                <button
+                                    key={brand.name}
+                                    onClick={() => onNavigateToProduct(brand.name, 'ALL')}
+                                    aria-label={`Lihat unit ${brand.name}`}
+                                    className="flex h-20 items-center justify-center rounded-md border border-slate-200 bg-white px-4 py-3 text-center text-[#0F172A] transition-all duration-150 hover:-translate-y-0.5 hover:border-[#A31212] hover:shadow-xs"
+                                >
+                                    {!hasError ? (
+                                        <img
+                                            src={brand.logoUrl}
+                                            alt={`Logo ${brand.name}`}
+                                            loading="lazy"
+                                            onError={() =>
+                                                setLogoErrors((prev) => ({
+                                                    ...prev,
+                                                    [brand.name]: true,
+                                                }))
+                                            }
+                                            className="h-11 w-full object-contain"
+                                        />
+                                    ) : (
+                                        <span className="font-heading text-sm font-bold text-[#0F172A]">
+                                            {brand.name}
+                                        </span>
+                                    )}
+                                </button>
+                            );
+                        })}
                     </div>
                 </div>
             </section>

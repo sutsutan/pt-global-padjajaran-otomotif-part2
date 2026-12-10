@@ -36,7 +36,6 @@ export const ProductSection: React.FC<ProductSectionProps> = ({
         'WMoto',
         'SM Sport',
         'Yadea',
-        'HTM',
     ];
 
     const categoryList = [

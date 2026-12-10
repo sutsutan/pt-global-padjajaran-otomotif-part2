@@ -36,12 +36,12 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     {
         id: 'gallery-03',
         title: 'Stasiun Pengisian & Cek Baterai EV',
-        subtitle: 'Layanan Yadea & HTM',
+        subtitle: 'Layanan Yadea EV',
         category: 'Fasilitas',
         aspectRatio: '1:1',
         colSpan: 'col-span-1 md:col-span-1 lg:col-span-1',
         locationBadge: 'Stasiun EV',
-        description: 'Stasiun pengisian cepat dan pengecekan kesehatan baterai khusus kendaraan listrik Yadea dan HTM untuk seluruh pelanggan.',
+        description: 'Stasiun pengisian cepat dan pengecekan kesehatan baterai khusus kendaraan listrik Yadea untuk seluruh pelanggan.',
         date: 'November 2025',
     },
     {
@@ -57,13 +57,13 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     },
     {
         id: 'gallery-05',
-        title: 'Serah Terima Armada Niaga HTM G1 EV',
+        title: 'Serah Terima Armada Niaga Yadea EV',
         subtitle: 'Pengiriman Mitra Logistik',
         category: 'Serah Terima',
         aspectRatio: '16:9',
         colSpan: 'col-span-1 md:col-span-1 lg:col-span-1',
         locationBadge: 'Area Pengiriman Fleet',
-        description: 'Pengiriman 15 unit motor listrik niaga HTM G1 kepada mitra ekspedisi regional lengkap dengan boks kargo bersertifikat.',
+        description: 'Pengiriman 15 unit motor listrik niaga Yadea kepada mitra ekspedisi regional lengkap dengan boks kargo bersertifikat.',
         date: 'Oktober 2025',
     },
     {

@@ -80,7 +80,7 @@ export default function Welcome() {
                 <title>PT Global Padjajaran Otomotif - Exportir Resmi Multi-Brand</title>
                 <meta
                     name="description"
-                    content="Exportir resmi 8 brand sepeda motor konvensional dan listrik di Indonesia: Yamaha, Suzuki, Honda, Kawasaki, WMoto, SM Sport, Yadea, dan HTM."
+                    content="Exportir resmi 7 brand sepeda motor konvensional dan listrik di Indonesia: Yamaha, Suzuki, Honda, Kawasaki, WMoto, SM Sport, dan Yadea."
                 />
             </Head>
 

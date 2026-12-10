@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Motorcycle } from '@/data/motorcycle-data';
 import { MotorcyclePlaceholder } from './MotorcyclePlaceholder';
 import { ChevronRight } from 'lucide-react';
@@ -14,16 +14,30 @@ export const MotorcycleCard: React.FC<MotorcycleCardProps> = ({
     onSelect,
     actionLabel = 'Lihat Detail',
 }) => {
+    const [imageError, setImageError] = useState(false);
+
     return (
         <div className="group flex flex-col justify-between rounded-lg border border-slate-200 bg-white p-4 transition-colors duration-150 hover:border-[#A31212]">
             <div>
-                <MotorcyclePlaceholder
-                    brand={motor.brand}
-                    category={motor.category}
-                    isElectric={motor.isElectric}
-                    modelName={motor.name}
-                    className="mb-3.5"
-                />
+                {motor.image && !imageError ? (
+                    <div className="mb-3.5 flex aspect-[16/10] w-full items-center justify-center overflow-hidden rounded-md border border-slate-200 bg-slate-50 p-2">
+                        <img
+                            src={motor.image}
+                            alt={motor.name}
+                            loading="lazy"
+                            onError={() => setImageError(true)}
+                            className="h-full w-full object-contain transition-transform duration-200 group-hover:scale-[1.03]"
+                        />
+                    </div>
+                ) : (
+                    <MotorcyclePlaceholder
+                        brand={motor.brand}
+                        category={motor.category}
+                        isElectric={motor.isElectric}
+                        modelName={motor.name}
+                        className="mb-3.5"
+                    />
+                )}
 
                 <div className="flex items-center justify-between text-xs">
                     <span className="font-bold text-[#A31212]">{motor.brand}</span>

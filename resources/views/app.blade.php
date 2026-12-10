@@ -3,6 +3,7 @@
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="assets-base" content="{{ rtrim(asset('assets'), '/') }}">
         <title>{{ config('app.name', 'PT Global Padjajaran Otomotif') }} - Exportir Resmi Sepeda Motor Multi-Brand</title>
 
         <link rel="preconnect" href="https://fonts.googleapis.com">
