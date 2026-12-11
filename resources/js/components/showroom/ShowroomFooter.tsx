@@ -95,7 +95,16 @@ export const ShowroomFooter: React.FC<ShowroomFooterProps> = ({ onSelectTab, onN
 
                 <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
                     <p>
-                        © {new Date().getFullYear()} PT Global Padjajaran Otomotif.
+                        ©{' '}
+                        <a
+                            href="https://github.com/sutsutan"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="hover:text-white underline-offset-4 hover:underline transition-colors"
+                        >
+                            2026 By Sutan Bariq SMK Metland School
+                        </a>{' '}
+                        | PT Global Padjajaran Otomotif
                     </p>
 
                     <button
