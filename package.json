@@ -6,6 +6,7 @@
         "build": "vp build",
         "build:static": "vp build --config vite.static.config.ts",
         "preview:static": "vp preview --config vite.static.config.ts",
+        "verify:assets": "node scripts/verify-assets.mjs",
         "build:ssr": "vp build && vp build --ssr",
         "dev": "vp dev",
         "check": "vp check",

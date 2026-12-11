@@ -123,7 +123,7 @@ export const BRANDS: BrandInfo[] = ([
     },
 ] as Omit<BrandInfo, 'logoUrl'>[]).map((brand) => ({
     ...brand,
-    logoUrl: getEncodedAssetUrl('Logo brand motor', BRAND_LOGO_FILES[brand.name]),
+    logoUrl: getEncodedAssetUrl('logo-brand-motor', BRAND_LOGO_FILES[brand.name]),
 }));
 
 const RAW_MOTORCYCLES: RawMotorcycle[] = [
